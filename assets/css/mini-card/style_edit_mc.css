@@ -1,7 +1,9 @@
-/* Кнопки действий в карточке */
+/* ============================================================
+   Действия в карточке, модалки редактирования и удаления
+   ============================================================ */
 .card-actions {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
     gap: 6px;
     flex-shrink: 0;
@@ -9,73 +11,74 @@
 }
 
 .card-actions button {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 32px;
-    height: 32px;
-    background: var(--bg-secondary);
-    border: none;
-    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--ceramic-shadow-sm);
+    border-radius: 12px;
     cursor: pointer;
     color: var(--text-secondary);
-    position: relative;
+    transition: background-color var(--transition), color var(--transition), transform var(--transition);
 }
 
 .card-actions button:hover {
     background: var(--accent-color);
+    border-color: transparent;
     color: var(--text-third);
+    transform: translateY(-1px);
 }
 
 .card-actions button i {
-    font-size: 16px;
+    font-size: 15px;
 }
 
-/* Кнопка удаления при наведении */
 .delete-button:hover {
-    background: #b83636 !important;
-    color: var(--text-third) !important;
+    background: var(--status-danger) !important;
+    color: #FDF5F5 !important;
 }
 
 /* Модальное окно редактирования */
 #editCardModal .modal-window {
-    max-width: 480px;
-    padding: 28px;
+    max-width: 500px;
+    padding: 30px;
 }
 
 .edit-card-form h2 {
     margin-bottom: 20px;
-    font-weight: 600;
+    font-weight: 800;
 }
 
 .edit-card-form .form-group {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
 }
 
 .edit-card-form label {
-    font-family: 'Inter', sans-serif;
     font-weight: 700;
     font-size: 12px;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--text-secondary);
 }
 
 .edit-card-form input[type="text"],
 .edit-card-form input[type="email"] {
-    box-sizing: border-box;
-    padding: 12px;
-    background: var(--bg-primary);
+    padding: 12px 14px;
+    background: var(--bg-surface);
+    box-shadow: var(--ceramic-inset);
     border: 1px solid var(--border-color);
-    border-radius: 8px;
-    font-family: 'Inter', sans-serif;
+    border-radius: var(--radius-sm);
     font-size: 14px;
     color: var(--text-primary);
     width: 100%;
     outline: none;
-    transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+    transition: border-color var(--transition);
 }
 
 .edit-card-form input::placeholder {
@@ -94,64 +97,47 @@
 
 .edit-card-form .submit-button {
     flex: 1;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 14px 20px;
-    gap: 8px;
-    background: var(--accent-color);
-    border-radius: 8px;
-    border: none;
-    font-family: 'Inter', sans-serif;
-    font-weight: 600;
-    font-size: 14px;
-    color: var(--text-third);
-    cursor: pointer;
-    transition: background 0.2s, transform 0.1s ease;
 }
 
 .edit-card-form .submit-button:disabled {
-    background: #A5B4FC;
+    opacity: 0.48;
     cursor: not-allowed;
-    opacity: 0.6;
+    transform: none;
 }
 
-.edit-card-form .submit-button:not(:disabled):hover {
-    background: var(--accent-hover);
-    transform: scale(1.02);
-}
-
-.edit-card-form .cancel-button {
-    flex: 0 0 auto;
-    display: flex;
+.edit-card-form .cancel-button,
+.delete-modal-actions .btn-secondary {
+    display: inline-flex;
     justify-content: center;
     align-items: center;
-    padding: 14px 28px;
-    background: transparent;
+    padding: 12px 24px;
+    background: var(--bg-surface);
     border: 1px solid var(--border-color);
-    border-radius: 8px;
-    font-family: 'Inter', sans-serif;
-    font-weight: 600;
+    box-shadow: var(--ceramic-shadow-sm);
+    border-radius: var(--radius);
+    font-weight: 700;
     font-size: 14px;
     color: var(--text-secondary);
     cursor: pointer;
-    transition: background 0.2s, border-color 0.2s;
+    transition: color var(--transition), transform var(--transition), box-shadow var(--transition);
 }
 
-.edit-card-form .cancel-button:hover {
-    background: var(--bg-secondary);
-    border-color: var(--text-secondary);
+.edit-card-form .cancel-button:hover,
+.delete-modal-actions .btn-secondary:hover {
+    color: var(--text-primary);
+    transform: translateY(-1px);
+    box-shadow: var(--ceramic-shadow);
 }
 
 /* Модальное окно удаления */
 #deleteCardModal .modal-window {
-    max-width: 420px;
+    max-width: 440px;
     padding: 32px 28px;
     text-align: center;
 }
 
 #deleteCardModal .modal-window h2 {
-    margin-bottom: 12px;
+    margin-bottom: 10px;
 }
 
 #deleteCardModal .modal-window p {
@@ -166,45 +152,22 @@
 }
 
 .delete-modal-actions .btn-danger {
-    background: rgba(184, 54, 54, 0.8);
-    color: var(--text-third);
+    background: var(--status-danger);
+    color: #FDF5F5;
     border: none;
-    padding: 10px 32px;
-    border-radius: 8px;
-    font-weight: 600;
+    padding: 12px 28px;
+    border-radius: var(--radius);
+    font-weight: 700;
     font-size: 14px;
     cursor: pointer;
-    transition: background 0.2s, transform 0.1s ease;
+    transition: background-color var(--transition), transform var(--transition);
 }
 
 .delete-modal-actions .btn-danger:hover {
-    background: #b83636;
-    transform: scale(1.02);
+    background: var(--status-danger-hover);
+    transform: translateY(-1px);
 }
 
-.delete-modal-actions .btn-secondary {
-    flex: 0 0 auto;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 14px 28px;
-    background: transparent;
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    font-family: 'Inter', sans-serif;
-    font-weight: 600;
-    font-size: 14px;
-    color: var(--text-secondary);
-    cursor: pointer;
-    transition: background 0.2s, border-color 0.2s;
-}
-
-.delete-modal-actions .btn-secondary:hover {
-    background: var(--bg-secondary);
-    border-color: var(--text-secondary);
-}
-
-/* Модальное окно — без крестика */
 #deleteCardModal .modal-close {
     display: none;
 }

@@ -1,13 +1,15 @@
-/* Уведомления (приветствие/выход) (фиксированные поверх контента) */
+/* ============================================================
+   Уведомления — Матовая керамика (WCAG AA/AAA)
+   ============================================================ */
 .notification-container {
     position: fixed;
-    top: 80px;
-    right: 20px;
+    bottom: 24px;
+    right: 24px;
     z-index: 9999;
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    max-width: 400px;
+    gap: 10px;
+    max-width: 380px;
     pointer-events: none;
 }
 
@@ -18,41 +20,52 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 10px 16px;
-    border-radius: 8px;
-    font-size: 15px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    animation: slideInRight 0.3s ease forwards;
+    padding: 13px 16px;
+    border-radius: var(--radius);
+    font-size: 14px;
+    font-weight: 600;
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--ceramic-shadow);
+    animation: slideInRight 0.25s ease forwards;
     pointer-events: auto;
     max-width: 100%;
     gap: 12px;
+}
+
+.msg-welcome {
+    border-left: 4px solid var(--status-success);
+}
+
+.msg-logout,
+.msg-error {
+    border-left: 4px solid var(--status-danger);
 }
 
 .msg-welcome span,
 .msg-logout span,
 .msg-error span {
     flex: 1;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    line-height: 1.4;
 }
 
-/* Кнопка закрытия */
 .notification-close {
     background: none;
     border: none;
-    color: inherit;
+    color: var(--text-secondary);
     font-size: 16px;
     cursor: pointer;
-    padding: 0;
+    padding: 2px;
     line-height: 1;
     flex-shrink: 0;
-    opacity: 0.7;
-    transition: opacity 0.2s;
+    transition: color var(--transition);
 }
+
 .notification-close:hover {
-    opacity: 1;
+    color: var(--text-primary);
 }
+
 .notification-close i {
     display: block;
 }
@@ -60,39 +73,13 @@
 .msg-welcome.removing,
 .msg-logout.removing,
 .msg-error.removing {
-    animation: slideOutRight 0.3s ease forwards;
-}
-
-.msg-welcome {
-    background: #d4edda;
-    color: #155724;
-    border-left: 4px solid #28a745;
-}
-.msg-logout,
-.msg-error {
-    background: #f8d7da;
-    color: #721c24;
-    border-left: 4px solid #dc3545;
-}
-
-/* Тёмная тема */
-[data-theme="dark"] .msg-welcome {
-    background: #1e3a2a;
-    color: #b7e4c7;
-    border-left-color: #2d6a4f;
-}
-
-[data-theme="dark"] .msg-logout,
-[data-theme="dark"] .msg-error {
-    background: #3a1e1e;
-    color: #f5c6cb;
-    border-left-color: #a71d2a;
+    animation: slideOutRight 0.25s ease forwards;
 }
 
 @keyframes slideInRight {
     from {
         opacity: 0;
-        transform: translateX(50px);
+        transform: translateX(36px);
     }
     to {
         opacity: 1;
@@ -107,6 +94,6 @@
     }
     to {
         opacity: 0;
-        transform: translateX(50px);
+        transform: translateX(36px);
     }
 }

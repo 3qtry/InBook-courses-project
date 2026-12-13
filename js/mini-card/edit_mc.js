@@ -1,15 +1,13 @@
 (function() {
-    // Получаем доступ к менеджеру карточек из create_mc.js
-    let cardManager = window.__cardManager;
+    const auth = window.__auth;
+    const cardManager = window.__cardManager;
 
-    // Текущие данные для редактирования
     let editingCardId = null;
     let editingTab = null;
     let editTags = [];
     let originalData = null;
     let isDirty = false;
 
-    // Функции для работы с модалками (используем те же, что в create_mc.js)
     function showModal(id) {
         document.getElementById(id)?.classList.add('active');
     }
@@ -17,8 +15,14 @@
         document.getElementById(id)?.classList.remove('active');
     }
 
-    // Открытие модалки редактирования
-    function openEditModal(cardId, tabId) {
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    // --- Открытие модалки редактирования ---
+    window.__openEditModal = function(cardId, tabId) {
         const cards = cardManager.getCardsByTab(tabId);
         const card = cards.find(c => c.id === cardId);
         if (!card) return;
@@ -26,7 +30,7 @@
         editingCardId = cardId;
         editingTab = tabId;
         originalData = JSON.parse(JSON.stringify(card));
-        editTags = [...card.tags];
+        editTags = [...(card.tags || [])];
         isDirty = false;
 
         const modalContent = document.getElementById('editCardModalContent');
@@ -47,11 +51,11 @@
             fillEditForm(card);
             showModal('editCardModal');
         }
-    }
+    };
 
     function fillEditForm(card) {
-        document.getElementById('editCourseTitle').value = card.courseTitle;
-        document.getElementById('editAuthorName').value = card.authorName;
+        document.getElementById('editCourseTitle').value = card.title || card.courseTitle || '';
+        document.getElementById('editAuthorName').value = card.author || '';
         updateEditTagsUI();
         checkChanges();
     }
@@ -63,7 +67,6 @@
         const addTagBtn = document.getElementById('editAddTagBtn');
         const tagInput = document.getElementById('editTagInput');
         const tagsList = document.getElementById('editTagsList');
-        const tagCounter = document.getElementById('editTagCounter');
 
         if (addTagBtn && tagInput) {
             addTagBtn.addEventListener('click', function() {
@@ -86,11 +89,24 @@
             });
         }
 
-        // Отслеживаем изменения полей
+        // Удаление тега через делегирование
+        if (tagsList) {
+            tagsList.addEventListener('click', function(e) {
+                const removeBtn = e.target.closest('.remove-tag');
+                if (removeBtn) {
+                    const idx = parseInt(removeBtn.dataset.index);
+                    if (!isNaN(idx)) {
+                        editTags.splice(idx, 1);
+                        updateEditTagsUI();
+                        checkChanges();
+                    }
+                }
+            });
+        }
+
         document.getElementById('editCourseTitle').addEventListener('input', checkChanges);
         document.getElementById('editAuthorName').addEventListener('input', checkChanges);
 
-        // Кнопка сохранения
         const saveBtn = document.getElementById('saveCardBtn');
         if (saveBtn) {
             saveBtn.addEventListener('click', function() {
@@ -98,7 +114,6 @@
             });
         }
 
-        // Отмена
         const cancelBtn = document.getElementById('cancelEditBtn');
         if (cancelBtn) {
             cancelBtn.addEventListener('click', function() {
@@ -106,18 +121,19 @@
             });
         }
 
-        // Добавим обработчик для удаления тегов
-        tagsList.addEventListener('click', function(e) {
-            const removeBtn = e.target.closest('.remove-tag');
-            if (removeBtn) {
-                const idx = parseInt(removeBtn.dataset.index);
-                if (!isNaN(idx)) {
-                    editTags.splice(idx, 1);
-                    updateEditTagsUI();
-                    checkChanges();
-                }
-            }
-        });
+        const closeBtn = document.getElementById('editCardModalClose');
+        if (closeBtn) {
+            closeBtn.addEventListener('click', function() {
+                hideModal('editCardModal');
+            });
+        }
+
+        const editOverlay = document.getElementById('editCardModal');
+        if (editOverlay) {
+            editOverlay.addEventListener('click', function(e) {
+                if (e.target === editOverlay) hideModal('editCardModal');
+            });
+        }
     }
 
     function updateEditTagsUI() {
@@ -138,10 +154,9 @@
         const courseTitle = document.getElementById('editCourseTitle').value.trim();
         const authorName = document.getElementById('editAuthorName').value.trim();
 
-        // Сравниваем с оригиналом
-        const hasChanges = courseTitle !== originalData.courseTitle ||
-                           authorName !== originalData.authorName ||
-                           JSON.stringify(editTags) !== JSON.stringify(originalData.tags);
+        const hasChanges = courseTitle !== (originalData.title || originalData.courseTitle || '') ||
+                           authorName !== (originalData.author || '') ||
+                           JSON.stringify(editTags) !== JSON.stringify(originalData.tags || []);
 
         isDirty = hasChanges;
         const saveBtn = document.getElementById('saveCardBtn');
@@ -167,18 +182,16 @@
             id: editingCardId,
             courseTitle: courseTitle,
             authorName: authorName,
-            tags: editTags.slice()
+            tags: editTags.slice(),
+            content: originalData.content || ''
         };
 
         cardManager.updateCard(editingTab, editingCardId, updatedData);
         hideModal('editCardModal');
-        if (window.showNotification) {
-            window.showNotification('Карточка обновлена!', 'success');
-        }
     }
 
-    // Открытие модалки удаления
-    function openDeleteModal(cardId, tabId) {
+    // --- Удаление ---
+    window.__openDeleteModal = function(cardId, tabId) {
         const modalContent = document.getElementById('deleteCardModalContent');
         if (!modalContent) return;
 
@@ -199,7 +212,7 @@
             modalContent.dataset.tab = tabId;
             showModal('deleteCardModal');
         }
-    }
+    };
 
     function initDeleteHandlers() {
         const modalContent = document.getElementById('deleteCardModalContent');
@@ -215,9 +228,6 @@
                 if (cardId && tab) {
                     cardManager.deleteCard(tab, cardId);
                     hideModal('deleteCardModal');
-                    if (window.showNotification) {
-                        window.showNotification('Карточка удалена', 'error');
-                    }
                 }
             });
         }
@@ -228,28 +238,20 @@
             });
         }
 
-        // Оверлей не должен закрывать окно (запрещаем)
+        // Отключаем закрытие по клику на оверлей
         const overlay = document.getElementById('deleteCardModal');
         if (overlay) {
             overlay.addEventListener('click', function(e) {
                 if (e.target === overlay) {
+                    // ничего не делаем
                 }
             });
         }
     }
 
-    // Вспомогательная функция
-    function escapeHtml(text) {
-        const div = document.createElement('div');
-        div.textContent = text;
-        return div.innerHTML;
-    }
-
-    // Инициализация: обработчики кликов по кнопкам редактирования и удаления
+    // --- Обработчики кликов по кнопкам в карточках ---
     document.addEventListener('DOMContentLoaded', function() {
-        // Делегирование событий на кнопки в карточках
         document.addEventListener('click', function(e) {
-            // Редактирование
             const editBtn = e.target.closest('.edit-button');
             if (editBtn) {
                 e.preventDefault();
@@ -258,13 +260,12 @@
                     const cardId = card.dataset.cardId;
                     const tab = getActiveTab();
                     if (cardId && tab) {
-                        openEditModal(cardId, tab);
+                        window.__openEditModal(cardId, tab);
                     }
                 }
                 return;
             }
 
-            // Удаление
             const deleteBtn = e.target.closest('.delete-button');
             if (deleteBtn) {
                 e.preventDefault();
@@ -273,14 +274,13 @@
                     const cardId = card.dataset.cardId;
                     const tab = getActiveTab();
                     if (cardId && tab) {
-                        openDeleteModal(cardId, tab);
+                        window.__openDeleteModal(cardId, tab);
                     }
                 }
                 return;
             }
         });
 
-        // Определяем активную вкладку
         function getActiveTab() {
             const activeMenuItem = document.querySelector('.menu-item.active');
             if (activeMenuItem) {
@@ -292,10 +292,4 @@
             return null;
         }
     });
-
-    // Экспортируем функции для использования извне
-    window.__editCard = {
-        openEditModal,
-        openDeleteModal
-    };
 })();

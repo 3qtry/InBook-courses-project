@@ -3,47 +3,66 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ваше приложение</title>
+    <title>InBook — Интерактивный учебник по информатике</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Все стили -->
-    <link rel="stylesheet" href="assets/css/main_styles.css">
-    <link rel="stylesheet" href="assets/css/mini-card/content_mc.css">
+    <link rel="stylesheet" href="assets/css/main_styles.css?v=3">
 </head>
 <body>
     <div class="app-container">
         <!-- Шапка (верхняя панель) -->
         <header class="header">
             <div class="header-left">
-                <a href="#" class="site-title" id="homeLink">InfBook</a>
+                <button class="btn-icon sidebar-toggle" id="sidebarToggle" aria-label="Открыть меню">
+                    <i class="ci-Hamburger_MD"></i>
+                </button>
+                <a href="#" class="site-title" id="homeLink">
+                    <span class="brand-mark" aria-hidden="true">
+                        <span class="brand-dot"></span>
+                    </span>
+                    <span class="brand-text">InBook</span>
+                    <span class="brand-tag">информатика</span>
+                </a>
             </div>
             <div class="header-right">
-                <button class="btn-icon" id="themeToggle" aria-label="Сменить тему">
+                <button class="btn-icon" id="themeToggle" aria-label="Сменить тему" title="Сменить тему">
                     <i class="ci-Sun"></i>
                 </button>
-                <button class="btn-icon" id="infoBtn" aria-label="Информация">
+                <button class="btn-icon" id="infoBtn" aria-label="О платформе" title="О платформе">
                     <i class="ci-Info"></i>
                 </button>
-                <button class="btn-primary" id="authBtn">Вход
-                </button>
+                <button class="btn-primary" id="authBtn">Вход</button>
             </div>
         </header>
 
+        <!-- Оверлей для мобильного меню -->
+        <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
         <!-- Основная часть: боковое меню + контент -->
         <main class="main-layout">
-            <nav class="sidebar">
+            <nav class="sidebar" id="sidebar" aria-label="Основная навигация">
+                <div class="sidebar-group-label">Обучение</div>
                 <ul class="menu">
-                    <li class="menu-item active" data-tab="home"><i class="ci-House_02"></i> Главная</li>
-                    <li class="menu-item" data-tab="textbook"><i class="ci-Book"></i> Учебник</li>
-                    <li class="menu-item" data-tab="practice"><i class="ci-Notebook"></i> Практика</li>
-                    <li class="menu-item" data-tab="tests"><i class="ci-Chart_Bar_Horizontal_01"></i> Тесты</li>
-                    <li class="menu-item" data-tab="collections"><i class="ci-Folders"></i> Подборки</li>
-                    <li class="menu-item" data-tab="articles"><i class="ci-More_Grid_Big"></i> Статьи</li>
+                    <li class="menu-item active" data-tab="home"><i class="ci-House_02"></i><span>Главная</span></li>
+                    <li class="menu-item" data-tab="textbook"><i class="ci-Book"></i><span>Учебник</span></li>
+                    <li class="menu-item" data-tab="practice"><i class="ci-Notebook"></i><span>Практика</span></li>
+                    <li class="menu-item" data-tab="tests"><i class="ci-Chart_Bar_Horizontal_01"></i><span>Тесты</span></li>
+                    <li class="menu-item" data-tab="collections"><i class="ci-Folders"></i><span>Подборки</span></li>
+                    <li class="menu-item" data-tab="articles"><i class="ci-More_Grid_Big"></i><span>Статьи</span></li>
                 </ul>
+
+                <div class="sidebar-footer">
+                    <div class="sidebar-note">
+                        <div class="sidebar-note-title">Среда Python</div>
+                        <p class="sidebar-note-text">Запуск кода прямо в браузере через Pyodide без установки.</p>
+                    </div>
+                </div>
             </nav>
 
             <section class="content" id="contentArea">
-                <!-- Содержимое будет меняться при выборе вкладок -->
-                <h1>Главная</h1>
-                <p>Добро пожаловать на главную страницу.</p>
+                <!-- Контент рендерится динамически -->
             </section>
         </main>
     </div>
@@ -51,19 +70,20 @@
     <!-- Модальное окно (инфо) -->
     <div class="modal-overlay" id="infoModal">
         <div class="modal-window">
-            <button class="modal-close" id="infoModalClose">
+            <button class="modal-close" id="infoModalClose" aria-label="Закрыть">
                 <i class="ci-Close_MD"></i>
             </button>
-            <h2>О сайте</h2>
-            <p>Здесь будет информация о вашем проекте, его целях и возможностях.</p>
-            <p>Версия 1.0</p>
+            <div class="info-modal-badge">InBook · Версия 2.0</div>
+            <h2>О платформе</h2>
+            <p>InBook — образовательное пространство для системного изучения информатики, алгоритмов и Python.</p>
+            <p>Внутри объединены структурированный учебник, практические задачи, тесты и встроенная песочница Python прямо в браузере.</p>
         </div>
     </div>
 
     <!-- Модальное окно (вход) -->
     <div class="modal-overlay" id="loginModal">
         <div class="modal-window">
-            <button class="modal-close" id="loginModalClose">
+            <button class="modal-close" id="loginModalClose" aria-label="Закрыть">
                 <i class="ci-Close_MD"></i>
             </button>
             <div id="loginModalContent">
@@ -75,7 +95,7 @@
     <!-- Модальное окно (создание карточки) -->
     <div class="modal-overlay" id="createCardModal">
         <div class="modal-window">
-            <button class="modal-close" id="createCardModalClose">
+            <button class="modal-close" id="createCardModalClose" aria-label="Закрыть">
                 <i class="ci-Close_MD"></i>
             </button>
             <div id="createCardModalContent">
@@ -87,7 +107,9 @@
     <!-- Модальное окно редактирования -->
     <div class="modal-overlay" id="editCardModal">
         <div class="modal-window">
-            <button class="modal-close" id="editCardModalClose"></button>
+            <button class="modal-close" id="editCardModalClose" aria-label="Закрыть">
+                <i class="ci-Close_MD"></i>
+            </button>
             <div id="editCardModalContent">
                 <!-- Сюда подгрузится форма -->
             </div>
@@ -103,13 +125,27 @@
         </div>
     </div>
 
-    <script src="js/general_modules_app.js"></script>
-    <script src="js/app.js"></script>
-    <script src="js/profile/profile.js"></script>
-    <script src="js/profile/profile_menu.js"></script>
-    <script src="js/mini-card/mini_card.js"></script>
-    <script src="js/mini-card/create_mc.js"></script>
-    <script src="js/mini-card/edit_mc.js"></script>
-    <script src="js/mini-card/code_editor.js"></script>
+    <!-- Модальное окно добавления/редактирования достижения -->
+    <div class="modal-overlay" id="achievementModal">
+        <div class="modal-window modal-window-wide">
+            <button class="modal-close" id="achievementModalClose" aria-label="Закрыть">
+                <i class="ci-Close_MD"></i>
+            </button>
+            <div id="achievementModalContent">
+                <!-- Сюда подгрузится форма достижения -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js?v=3"></script>
+    <script src="js/scene3d.js?v=3"></script>
+    <script src="js/general_modules_app.js?v=3"></script>
+    <script src="js/app.js?v=3"></script>
+    <script src="js/profile/profile.js?v=3"></script>
+    <script src="js/profile/profile_menu.js?v=3"></script>
+    <script src="js/mini-card/mini_card.js?v=3"></script>
+    <script src="js/mini-card/create_mc.js?v=3"></script>
+    <script src="js/mini-card/edit_mc.js?v=3"></script>
+    <script src="js/mini-card/code_editor.js?v=3"></script>
 </body>
 </html>

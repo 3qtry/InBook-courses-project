@@ -1,36 +1,39 @@
-/* Форма создания карточки */
+/* ============================================================
+   Форма создания карточки и ровная сетка карточек
+   ============================================================ */
 .create-card-form {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 20px;
     width: 100%;
-    max-width: 420px;
-    padding: 20px 0;
+    padding: 6px 0 0;
 }
+
 .create-card-form .form-group {
     display: flex;
     flex-direction: column;
     gap: 8px;
 }
+
 .create-card-form label {
-    font-family: 'Inter', sans-serif;
     font-weight: 700;
     font-size: 12px;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--text-secondary);
 }
+
 .create-card-form input[type="text"] {
-    box-sizing: border-box;
-    padding: 12px;
-    background: var(--bg-primary);
+    padding: 12px 14px;
+    background: var(--bg-surface);
+    box-shadow: var(--ceramic-inset);
     border: 1px solid var(--border-color);
-    border-radius: 8px;
-    font-family: 'Inter', sans-serif;
+    border-radius: var(--radius-sm);
     font-size: 14px;
     color: var(--text-primary);
     width: 100%;
     outline: none;
-    transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+    transition: border-color var(--transition);
 }
 
 .create-card-form input::placeholder {
@@ -42,72 +45,80 @@
 }
 
 .submit-button {
-    display: flex;
+    display: inline-flex;
     justify-content: center;
     align-items: center;
-    padding: 14px 20px;
+    padding: 13px 20px;
     gap: 8px;
     background: var(--accent-color);
-    border-radius: 8px;
+    border-radius: var(--radius);
+    box-shadow: var(--accent-shadow);
     border: none;
-    font-family: 'Inter', sans-serif;
-    font-weight: 600;
+    font-weight: 700;
     font-size: 14px;
     color: var(--text-third);
     cursor: pointer;
-    transition: background 0.2s, transform 0.1s ease;
+    transition: background-color var(--transition), transform var(--transition);
     width: 100%;
 }
 
 .submit-button i {
-    font-size: 20px;
+    font-size: 18px;
 }
 
 .submit-button:hover {
     background: var(--accent-hover);
-    transform: scale(1.02);
+    transform: translateY(-1px);
 }
 
-/* Кнопка-карточка (пустая) */
+/* Кнопка-карточка добавления (равна по сетке с .card) */
 .add-card-button {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 20px;
-    gap: 16px;
-    width: 320px;
-    height: 186px;
-    background: var(--bg-primary);
-    border: 2px dashed var(--border-color);
-    border-radius: 16px;
+    padding: 24px;
+    gap: 12px;
+    width: 100%;
+    min-height: 206px;
+    background: var(--bg-surface);
+    box-shadow: var(--ceramic-inset);
+    border: 2px dashed var(--border-strong);
+    border-radius: var(--radius-lg);
     cursor: pointer;
-    flex: none;
-    box-sizing: border-box;
     color: var(--text-secondary);
+    transition: border-color var(--transition), color var(--transition), transform var(--transition), box-shadow var(--transition);
 }
+
 .add-card-button:hover {
     border-color: var(--accent-color);
-    background: var(--bg-secondary);
+    color: var(--accent-color);
+    transform: translateY(-2px);
+    box-shadow: var(--ceramic-shadow-sm);
 }
+
 .add-card-button i {
     font-size: 32px;
-    color: var(--text-secondary);
+    color: inherit;
 }
-.add-card-button:hover i {
-    color: var(--accent-color);
+
+.add-card-button span {
+    font-size: 14px;
+    font-weight: 600;
+    color: inherit;
+    text-align: center;
 }
 
 /* Модальное окно для создания карточки */
 #createCardModal .modal-window {
-    max-width: 480px;
-    padding: 28px;
+    max-width: 500px;
+    padding: 30px;
 }
 
-/* Сетка карточек */
+/* Ровная адаптивная сетка карточек */
 .cards-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    margin-top: 16px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+    gap: 20px;
+    width: 100%;
 }

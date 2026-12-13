@@ -1,0 +1,55 @@
+<div class="achievement-form-container">
+    <div class="info-modal-badge">Администрирование</div>
+    <h2 id="achievementModalTitle">Новое достижение</h2>
+    <p>Заполните параметры достижения — оно сразу появится в разделе «Достижения» личного кабинета.</p>
+
+    <form class="achievement-form" id="achievementForm">
+        <div class="form-group">
+            <label for="achTitle">Название</label>
+            <input type="text" id="achTitle" placeholder="Например: Мастер графов" maxlength="80" required>
+        </div>
+
+        <div class="form-group">
+            <label for="achDescription">Описание</label>
+            <textarea id="achDescription" rows="3" placeholder="Кратко опишите, за что выдаётся награда" maxlength="260" required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="achCondition">Условие получения</label>
+            <input type="text" id="achCondition" placeholder="Например: Решить 10 задач раздела «Графы» без ошибок" maxlength="160" required>
+        </div>
+
+        <div class="form-group">
+            <label>Изображение</label>
+            <div class="ach-image-tabs" role="tablist">
+                <button type="button" class="ach-image-tab active" data-source="url">По ссылке</button>
+                <button type="button" class="ach-image-tab" data-source="file">Файл с устройства</button>
+            </div>
+
+            <div class="ach-source-panel" id="achSourceUrl">
+                <input type="url" id="achImageUrl" placeholder="https://example.com/badge.png">
+            </div>
+
+            <div class="ach-source-panel" id="achSourceFile" style="display:none;">
+                <label class="ach-file-dropzone" for="achImageFile">
+                    <i class="ci-Image_01"></i>
+                    <span id="achFileLabel">Выберите изображение из проводника (PNG, JPG, WebP, SVG)</span>
+                    <input type="file" id="achImageFile" accept="image/*" hidden>
+                </label>
+            </div>
+
+            <div class="ach-preview-row" id="achPreviewRow" style="display:none;">
+                <img id="achImagePreview" src="" alt="Предпросмотр изображения достижения">
+                <div class="ach-preview-info">
+                    <span id="achPreviewMeta">Изображение загружено</span>
+                    <button type="button" class="ach-clear-img-btn" id="achClearImgBtn">Удалить изображение</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="achievement-form-actions">
+            <button type="submit" class="submit-button" id="saveAchievementBtn">Сохранить достижение</button>
+            <button type="button" class="btn-cancel" id="cancelAchievementBtn">Отменить</button>
+        </div>
+    </form>
+</div>

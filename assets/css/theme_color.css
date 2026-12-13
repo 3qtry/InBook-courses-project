@@ -1,54 +1,194 @@
-/* Переменные (светлая / тёмная тема) */
+/* ============================================================
+   InBook — Дизайн-система «Матовая керамика» (WCAG AA/AAA)
+   Без рифлёного стекла, без глитча, ровная модульная сетка
+   ============================================================ */
+
 :root {
-    --bg-primary: #F8F9FA;
-    --bg-secondary: #f1f1f1;
-    --text-primary: #212529;
-    --text-secondary: #495057;
-    --text-third: #f1f1f1;
-    --border-color: #dee2e6;
-    --accent-color: #4F46E5;
-    --accent-hover: #4338CA;
-    --radius: 8px;
-    --header-height: 50px;
-    --sidebar-width: 260px;
-    --transition: 0.2s ease;
-    --tag-color: #4F46E5;
-    --placeholder-color: #8e959c;
-    --menu-hover-color: rgba(78, 70, 229, 0.15);
-    --btn-editor-code: #e4e4e4;
+    /* Приглушённая светлая тема: матовый дымчатый камень */
+    --bg-primary: #C8C7CE;
+    --bg-surface: #D3D2D9;
+    --bg-secondary: #BEBDC6;
+    --bg-elevated: #DAD9E0;
+
+    /* Контрастный текст (WCAG AAA / AA+) */
+    --text-primary: #181822;
+    --text-secondary: #3B3C4B;
+    --text-muted: #4C4D5E;
+    --text-third: #F3F4F9;
+
+    /* Границы и акценты */
+    --border-color: rgba(24, 24, 34, 0.12);
+    --border-strong: rgba(24, 24, 34, 0.22);
+    --accent-color: #3C4B8C;
+    --accent-hover: #303E78;
+    --accent-soft: rgba(60, 75, 140, 0.14);
+    --accent-secondary: #6F496B;
+
+    /* Статусы (приглушённые, WCAG AA+) */
+    --status-success: #2C6453;
+    --status-success-bg: rgba(44, 100, 83, 0.14);
+    --status-warning: #7D5224;
+    --status-warning-bg: rgba(125, 82, 36, 0.14);
+    --status-danger: #963B3B;
+    --status-danger-hover: #7D2E2E;
+    --status-danger-bg: rgba(150, 59, 59, 0.14);
+
+    /* Керамический объём и рельеф */
+    --ceramic-shadow-sm:
+        5px 6px 14px rgba(122, 121, 136, 0.46),
+        -4px -4px 12px rgba(238, 237, 244, 0.72),
+        inset 1.5px 1.5px 4px rgba(255, 255, 255, 0.44),
+        inset -2px -2px 5px rgba(130, 129, 146, 0.22);
+    --ceramic-shadow:
+        10px 12px 24px rgba(120, 119, 134, 0.48),
+        -6px -6px 18px rgba(240, 239, 246, 0.76),
+        inset 2px 2px 6px rgba(255, 255, 255, 0.50),
+        inset -3px -4px 8px rgba(130, 129, 146, 0.24);
+    --ceramic-shadow-hover:
+        14px 16px 28px rgba(116, 115, 132, 0.54),
+        -8px -8px 20px rgba(244, 243, 250, 0.82),
+        inset 2px 2px 6px rgba(255, 255, 255, 0.56),
+        inset -3px -4px 8px rgba(130, 129, 146, 0.26);
+    --ceramic-inset:
+        inset 4px 5px 10px rgba(132, 131, 148, 0.46),
+        inset -4px -4px 10px rgba(240, 239, 246, 0.78);
+    --accent-shadow:
+        6px 8px 16px rgba(60, 75, 140, 0.34),
+        inset 1px 1px 3px rgba(255, 255, 255, 0.28);
+
+    /* Радиусы и размеры */
+    --radius-sm: 12px;
+    --radius: 16px;
+    --radius-lg: 24px;
+    --radius-xl: 28px;
+    --header-height: 70px;
+    --sidebar-width: 268px;
+    --transition: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* Токены совместимости */
+    --tag-color: #2E3B75;
+    --placeholder-color: #57586A;
+    --menu-hover-color: rgba(60, 75, 140, 0.11);
+    --btn-editor-code: #2B2D3A;
+
+    /* Блок кода (всегда спокойный тёмный для комфортного чтения кода) */
+    --code-surface: #1A1C26;
+    --code-surface-alt: #232634;
+    --code-border: rgba(236, 237, 244, 0.12);
+    --code-text: #EAEBF2;
+    --code-muted: #9EA3B8;
+
+    /* Фон-атмосфера */
+    --bg-ambient:
+        radial-gradient(circle at 82% 16%, rgba(60, 75, 140, 0.11), transparent 44%),
+        radial-gradient(circle at 12% 84%, rgba(111, 73, 107, 0.09), transparent 42%);
 }
 
 [data-theme="dark"] {
-    --bg-primary: #1e1e2f;
-    --bg-secondary: #2a2a3d;
-    --text-primary: #e9ecef;
-    --text-secondary: #ced4da;
-    --text-third: #f1f1f1;
-    --border-color: #52525f;
-    --accent-color: #4F46E5;
-    --radius: 8px;
-    --header-height: 50px;
-    --sidebar-width: 260px;
-    --transition: 0.2s ease;
-    --tag-color: #a09ce7;
-    --placeholder-color: #bcc2c7;
-    --menu-hover-color: rgba(160, 156, 231, 0.15);
-    --btn-editor-code: #3e3f50;
+    /* Парная тёмная тема: графитовая матовая керамика */
+    --bg-primary: #1A1B23;
+    --bg-surface: #22242F;
+    --bg-secondary: #15161D;
+    --bg-elevated: #282B38;
+
+    /* Контрастный текст (WCAG AAA) */
+    --text-primary: #ECEDF4;
+    --text-secondary: #B1B5C7;
+    --text-muted: #9398AE;
+    --text-third: #131520;
+
+    /* Границы и акценты */
+    --border-color: rgba(236, 237, 244, 0.10);
+    --border-strong: rgba(236, 237, 244, 0.18);
+    --accent-color: #8B9BE3;
+    --accent-hover: #9DACEC;
+    --accent-soft: rgba(139, 155, 227, 0.16);
+    --accent-secondary: #C198BE;
+
+    /* Статусы */
+    --status-success: #7DB8A4;
+    --status-success-bg: rgba(125, 184, 164, 0.15);
+    --status-warning: #D4A874;
+    --status-warning-bg: rgba(212, 168, 116, 0.15);
+    --status-danger: #DF8686;
+    --status-danger-hover: #E79A9A;
+    --status-danger-bg: rgba(223, 134, 134, 0.15);
+
+    /* Керамический объём (тёмная глина) */
+    --ceramic-shadow-sm:
+        5px 6px 14px rgba(7, 8, 13, 0.56),
+        -3px -3px 10px rgba(52, 56, 74, 0.34),
+        inset 1px 1px 3px rgba(255, 255, 255, 0.06),
+        inset -2px -2px 5px rgba(7, 8, 13, 0.32);
+    --ceramic-shadow:
+        10px 12px 24px rgba(6, 7, 12, 0.64),
+        -5px -5px 16px rgba(52, 56, 74, 0.36),
+        inset 1.5px 1.5px 5px rgba(255, 255, 255, 0.07),
+        inset -3px -4px 8px rgba(6, 7, 12, 0.38);
+    --ceramic-shadow-hover:
+        14px 16px 30px rgba(5, 6, 10, 0.72),
+        -6px -6px 18px rgba(58, 63, 84, 0.42),
+        inset 1.5px 1.5px 5px rgba(255, 255, 255, 0.09),
+        inset -3px -4px 8px rgba(6, 7, 12, 0.42);
+    --ceramic-inset:
+        inset 5px 5px 12px rgba(7, 8, 13, 0.68),
+        inset -4px -4px 10px rgba(50, 54, 72, 0.32);
+    --accent-shadow:
+        6px 8px 18px rgba(10, 12, 24, 0.55),
+        inset 1px 1px 3px rgba(255, 255, 255, 0.32);
+
+    --tag-color: #B4C0F2;
+    --placeholder-color: #8E93A8;
+    --menu-hover-color: rgba(139, 155, 227, 0.14);
+    --btn-editor-code: #2F3344;
+
+    --code-surface: #13141C;
+    --code-surface-alt: #1C1E2A;
+    --code-border: rgba(236, 237, 244, 0.10);
+    --code-text: #EAEBF2;
+    --code-muted: #989DB3;
+
+    --bg-ambient:
+        radial-gradient(circle at 82% 16%, rgba(139, 155, 227, 0.10), transparent 44%),
+        radial-gradient(circle at 12% 84%, rgba(193, 152, 190, 0.08), transparent 42%);
 }
 
 /* Общие сбросы */
-* {
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
 body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-family: 'Manrope', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     background-color: var(--bg-primary);
+    background-image: var(--bg-ambient);
+    background-attachment: fixed;
     color: var(--text-primary);
-    line-height: 1.5;
-    transition: color var(--transition);
+    line-height: 1.55;
+    transition: background-color var(--transition), color var(--transition);
+    overflow-x: hidden;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
 }
 
 .app-container {

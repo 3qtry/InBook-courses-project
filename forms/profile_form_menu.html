@@ -28,6 +28,12 @@
                     <input type="email" id="editEmail" style="display:none;">
                 </div>
 
+                <!-- Поле "Роль" -->
+                <div class="profile-field-group">
+                    <label>Роль</label>
+                    <span class="profile-field-value" id="displayRole"></span>
+                </div>
+
                 <!-- Блок с паролями (появляется в режиме редактирования) -->
                 <div id="passwordEditBlock" style="display:none;">
                     <div class="profile-field-group">
@@ -65,7 +71,17 @@
 
         <!-- Вкладка "Достижения" -->
         <div id="achievementsTab" class="profile-tab" style="display:none;">
-            <p>Скоро здесь будут достижения</p>
+            <div class="achievements-toolbar">
+                <div class="achievements-toolbar-copy">
+                    <h2>Достижения аккаунта</h2>
+                    <p id="achievementsCounter">Собранные награды и условия их получения</p>
+                </div>
+                <button type="button" class="btn-primary" id="addAchievementBtn" style="display:none;">
+                    <i class="ci-Add_Plus"></i>
+                    <span>Добавить достижение</span>
+                </button>
+            </div>
+            <div class="achievements-grid" id="achievementsGrid"></div>
         </div>
     </div>
 </div>

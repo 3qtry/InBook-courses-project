@@ -1,18 +1,151 @@
-.code-editor-container {
-    margin-top: 10px;
+/* ============================================================
+   Панель админа для управления редактором + бейджи режима
+   ============================================================ */
+.admin-editor-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 18px 22px;
+    border-radius: var(--radius-lg);
+    background: var(--bg-surface);
     border: 1px solid var(--border-color);
-    border-radius: 8px;
-    background: var(--bg-secondary);
-    padding: 12px;
+    box-shadow: var(--ceramic-shadow-sm);
+}
+
+.admin-editor-panel-info {
     display: flex;
     flex-direction: column;
+    gap: 3px;
+}
+
+.admin-editor-kicker {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent-color);
+}
+
+.admin-editor-summary {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.admin-editor-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.editor-mode-toggle {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px;
+    gap: 4px;
+    border-radius: var(--radius);
+    background: var(--bg-surface);
+    box-shadow: var(--ceramic-inset);
+    transition: opacity var(--transition);
+}
+
+.editor-mode-toggle.is-disabled {
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+.editor-mode-btn {
+    padding: 8px 14px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--transition), color var(--transition), box-shadow var(--transition);
+}
+
+.editor-mode-btn:hover:not(:disabled) {
+    color: var(--text-primary);
+}
+
+.editor-mode-btn.active {
+    background: var(--accent-color);
+    color: var(--text-third);
+    box-shadow: var(--accent-shadow);
+}
+
+.editor-title-group {
+    display: flex;
+    align-items: center;
     gap: 10px;
 }
 
-/* Обёртка для кнопки удаления + редактора */
+.editor-mode-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--status-success-bg);
+    color: var(--status-success);
+}
+
+.editor-mode-badge.is-readonly {
+    background: var(--status-warning-bg);
+    color: var(--status-warning);
+}
+
+.code-input.is-readonly {
+    opacity: 0.88;
+    cursor: default;
+}
+
+.editor-empty-notice {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 24px 26px;
+    border-radius: var(--radius-lg);
+    background: var(--bg-surface);
+    box-shadow: var(--ceramic-inset);
+    border: 1px dashed var(--border-strong);
+    color: var(--text-secondary);
+}
+
+.editor-empty-notice i {
+    font-size: 28px;
+    color: var(--accent-color);
+    flex-shrink: 0;
+}
+
+.editor-empty-notice strong {
+    display: block;
+    font-size: 15px;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.editor-empty-notice p {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+}
+
+/* ============================================================
+   Python-редактор — Керамическая оболочка + контрастная IDE-зона
+   ============================================================ */
 .code-editor-wrapper {
     display: flex;
     flex-direction: column;
+    gap: 12px;
 }
 
 .delete-editor-actions {
@@ -24,102 +157,124 @@
     display: inline-flex;
     align-items: center;
     padding: 8px 16px;
-    background: transparent;
-    color: #b83636;
-    border: 1px solid rgba(184, 54, 54, 0.4);
-    border-radius: var(--radius);
-    font-size: 14px;
+    background: var(--bg-surface);
+    box-shadow: var(--ceramic-shadow-sm);
+    color: var(--status-danger);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 700;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: background-color var(--transition), color var(--transition), transform var(--transition);
 }
 
 .delete-editor-btn:hover {
-    background: rgba(184, 54, 54, 0.1);
-    border-color: #b83636;
+    background: var(--status-danger);
+    color: #FDF5F5;
+    border-color: transparent;
+    transform: translateY(-1px);
+}
+
+.code-editor-container {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    background: var(--bg-surface);
+    box-shadow: var(--ceramic-shadow);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
 }
 
 .editor-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
 }
 
 .editor-title {
-    font-weight: 600;
-    font-size: 14px;
+    font-weight: 800;
+    font-size: 15px;
     color: var(--text-primary);
-}
-
-.run-code-btn {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 16px;
-    background: var(--accent-color);
-    color: var(--text-third);
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 14px;
-    transition: background 0.2s, transform 0.2s ease;
-}
-
-.run-code-btn:hover {
-    background: var(--accent-hover);
-    transform: scale(1.02);
+    letter-spacing: -0.01em;
 }
 
 .header-actions {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
 }
 
 .icon-btn {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
-    background: transparent;
+    width: 38px;
+    height: 38px;
+    background: var(--bg-surface);
+    box-shadow: var(--ceramic-shadow-sm);
     color: var(--text-secondary);
     border: 1px solid var(--border-color);
-    border-radius: var(--radius);
+    border-radius: var(--radius-sm);
     cursor: pointer;
     font-size: 16px;
-    transition: all 0.2s;
+    transition: color var(--transition), transform var(--transition), box-shadow var(--transition);
 }
 
 .icon-btn:hover {
-    background: var(--btn-editor-code);
-    color: var(--text-primary);
+    color: var(--accent-color);
+    transform: translateY(-1px);
+    box-shadow: var(--ceramic-shadow);
+}
+
+.run-code-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 18px;
+    background: var(--accent-color);
+    color: var(--text-third);
+    box-shadow: var(--accent-shadow);
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+    transition: background-color var(--transition), transform var(--transition);
+}
+
+.run-code-btn:hover {
+    background: var(--accent-hover);
+    transform: translateY(-1px);
 }
 
 .run-code-btn i {
     font-size: 16px;
 }
 
-/* Обёртка для textarea + нумерация */
+/* Тёмная спокойная зона редактирования кода */
 .editor-wrapper {
     position: relative;
     display: flex;
     width: 100%;
-    border: 1px solid var(--border-color);
+    border: 1px solid var(--code-border);
     border-radius: var(--radius);
-    background: var(--bg-primary);
+    background: var(--code-surface);
     overflow: hidden;
 }
 
 .line-numbers {
-    width: 40px;
-    padding: 12px 8px;
-    background: var(--bg-secondary);
-    border-right: 1px solid var(--border-color);
+    width: 46px;
+    padding: 14px 10px;
+    background: var(--code-surface-alt);
+    border-right: 1px solid var(--code-border);
     text-align: right;
-    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-family: 'JetBrains Mono', 'Consolas', 'Monaco', monospace;
     font-size: 14px;
-    line-height: 1.5;
-    color: var(--text-secondary);
+    line-height: 1.6;
+    color: var(--code-muted);
     user-select: none;
     overflow: hidden;
     white-space: pre;
@@ -128,62 +283,63 @@
 
 .code-input {
     flex: 1;
-    min-height: 120px;
-    resize: none;                      /* убираем изменение размера */
+    min-height: 170px;
+    resize: none;
     background: transparent;
-    color: var(--text-primary);
+    color: var(--code-text);
+    caret-color: var(--accent-color);
     border: none;
-    padding: 12px;
-    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    padding: 14px 16px;
+    font-family: 'JetBrains Mono', 'Consolas', 'Monaco', monospace;
     font-size: 14px;
-    line-height: 1.5;
+    line-height: 1.6;
     outline: none;
-    overflow-y: scroll;                /* оставляем прокрутку */
-    scrollbar-width: none;             /* Firefox — скрыть полосу */
-    -ms-overflow-style: none;          /* IE/Edge — скрыть полосу */
+    overflow-y: auto;
 }
 
-.code-input::-webkit-scrollbar {
-    display: none;                     /* Chrome/Safari/Opera — скрыть полосу */
-}
-
-.code-input:focus {
-    border-color: transparent;
-}
-
-.editor-output {
-    min-height: 80px;
-    background: var(--bg-primary);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius);
-    padding: 8px;
+.code-input::placeholder {
+    color: var(--code-muted);
+    opacity: 0.72;
 }
 
 .output-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    padding-top: 2px;
 }
 
 .output-title {
-    font-weight: 600;
-    font-size: 14px;
-    color: var(--text-primary);
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-secondary);
+}
+
+.editor-status {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-muted);
+    text-align: right;
+}
+
+.editor-output {
+    min-height: 88px;
+    background: var(--code-surface);
+    border: 1px solid var(--code-border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
 }
 
 .output-content {
     margin: 0;
-    font-family: 'Consolas', 'Monaco', monospace;
+    font-family: 'JetBrains Mono', 'Consolas', monospace;
     font-size: 14px;
+    line-height: 1.55;
     white-space: pre-wrap;
     word-break: break-word;
-    max-height: 200px;
+    max-height: 220px;
     overflow-y: auto;
-    color: var(--text-primary);
-}
-
-.editor-status {
-    font-size: 12px;
-    color: var(--text-secondary);
-    text-align: right;
+    color: var(--code-text);
 }

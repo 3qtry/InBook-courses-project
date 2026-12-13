@@ -7,18 +7,45 @@ document.addEventListener('DOMContentLoaded', () => {
     const loginModalContent = document.getElementById('loginModalContent');
     const contentArea = document.getElementById('contentArea');
 
-    // Состояние пользователя
-    let isLoggedIn = false;
-    let currentUser = null;  // { login, password, email }
+    // Используем единый модуль авторизации auth.js
+    const auth = window.__auth;
 
-    // Работа с пользователем
+    // Работа с пользователем — делегируем auth.js
     function getUserData() {
-        return currentUser ? { ...currentUser } : null;
+        const user = auth.getCurrent();
+        if (!user) return null;
+        return {
+            login: user.login || '',
+            email: user.email || '',
+            password: ''
+        };
     }
+
     function updateUserData(newData) {
-        if (currentUser) {
-            Object.assign(currentUser, newData);
+        // Обновление данных через API (реализуется на бэкенде)
+        const current = auth.getCurrent();
+        if (!current) return;
+
+        const updates = { login: newData.login, email: newData.email };
+        if (newData.password) {
+            updates.password = newData.password;
         }
+
+        fetch('api/auth.php?action=update', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(updates)
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                auth.saveSession(data.user || current);
+                showNotification('Данные профиля обновлены!', 'success');
+            } else {
+                showNotification(data.error || 'Ошибка обновления', 'error');
+            }
+        })
+        .catch(() => showNotification('Не удалось обновить данные', 'error'));
     }
 
     // Загрузка формы входа
@@ -47,23 +74,21 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!loginForm) return;
         if (loginInput) setTimeout(() => loginInput.focus(), 100);
 
-        loginForm.addEventListener('submit', (e) => {
+        loginForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             const login = loginInput.value.trim();
             const password = passwordInput.value.trim();
 
             if (login && password) {
-                currentUser = {
-                    login: login,
-                    password: password,
-                    email: login + '@example.com'
-                };
-                isLoggedIn = true;
-                updateAuthButton();
-                closeLoginModal();
-                window.switchTab('home');
-                // Приветственное уведомление
-                showNotification(`Добро пожаловать, ${login}!`, 'success');
+                const result = await auth.login(login, password);
+                if (result.success) {
+                    updateAuthButton();
+                    closeLoginModal();
+                    window.switchTab('home');
+                    showNotification(`Добро пожаловать, ${result.user.login}!`, 'success');
+                } else {
+                    alert(result.error || 'Неверный логин или пароль.');
+                }
             } else {
                 alert('Пожалуйста, заполните оба поля.');
             }
@@ -81,7 +106,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Обновление кнопки авторизации
     function updateAuthButton() {
-        authBtn.textContent = (isLoggedIn && currentUser) ? 'Личный кабинет' : 'Вход';
+        authBtn.textContent = (auth.isLoggedIn()) ? 'Личный кабинет' : 'Вход';
     }
 
     // Рендер страницы личного кабинета
@@ -96,24 +121,27 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Выход
+    // Выход — используем auth.logout() для полной очистки сессии
     function handleLogout() {
-        isLoggedIn = false;
-        currentUser = null;
+        auth.logout();
         updateAuthButton();
         window.switchTab('home');
-        //Уведомление о выходе из ЛК
         showNotification('Вы вышли из системы.', 'error');
     }
 
     // Обработчик клика по кнопке "Вход"/"Личный кабинет"
     function handleAuthClick() {
-        if (isLoggedIn && currentUser) {
+        if (auth.isLoggedIn()) {
             renderProfile();
         } else {
             openLoginModal();
         }
     }
+
+    // Подписка на событие выхода — обновляем кнопку и контент
+    document.addEventListener('auth:logout', () => {
+        updateAuthButton();
+    });
 
     // Инициализация
     updateAuthButton();
@@ -127,9 +155,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     setTimeout(updateAuthButton, 50);
 
-    // Экспорт для profile_menu.js
+    // Экспорт для profile_menu.js — теперь делегирует auth.js
     window.__profile = {
-        isLoggedIn: () => isLoggedIn,
+        isLoggedIn: () => auth.isLoggedIn(),
         getUserData: getUserData,
         updateUserData: updateUserData,
         logout: handleLogout,

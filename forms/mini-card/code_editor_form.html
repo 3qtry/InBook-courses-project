@@ -2,38 +2,41 @@
     <div class="delete-editor-actions">
         <button type="button" class="delete-editor-btn" id="deleteEditorBtn">Удалить редактор</button>
     </div>
-    <div class="code-editor-container">
-    <div class="editor-header">
-        <span class="editor-title">Python-редактор</span>
-        <div class="header-actions">
-            <button type="button" class="icon-btn" id="copyCodeBtn" title="Копировать код">
-                <i class="ci-Copy"></i>
-            </button>
-            <button type="button" class="icon-btn" id="clearCodeBtn" title="Удалить код">
-                <i class="ci-Trash_Full"></i>
-            </button>
-            <button type="button" class="run-code-btn" id="runCodeBtn">
-                <i class="ci-Play"></i> Запустить
-            </button>
+    <div class="code-editor-container" id="codeEditorContainer">
+        <div class="editor-header">
+            <div class="editor-title-group">
+                <span class="editor-title">Python-редактор</span>
+                <span class="editor-mode-badge" id="editorModeBadge">Edit</span>
+            </div>
+            <div class="header-actions">
+                <button type="button" class="icon-btn" id="copyCodeBtn" title="Копировать код" aria-label="Копировать код">
+                    <i class="ci-Copy"></i>
+                </button>
+                <button type="button" class="icon-btn" id="clearCodeBtn" title="Очистить код" aria-label="Очистить код">
+                    <i class="ci-Trash_Full"></i>
+                </button>
+                <button type="button" class="run-code-btn" id="runCodeBtn">
+                    <i class="ci-Play"></i> Запустить
+                </button>
+            </div>
         </div>
-    </div>
-    <div class="editor-wrapper">
-        <div class="line-numbers" id="lineNumbers">1</div>
-        <textarea
-            id="codeInput"
-            class="code-input"
-            placeholder="Напишите код на Python..."
-            spellcheck="false"
-        ></textarea>
-    </div>
-    <div class="output-header">
-        <div class="output-title">Вывод</div>
-        <div class="editor-status" id="editorStatus">
-            <span class="status-text">Готов к запуску</span>
+        <div class="editor-wrapper" id="editorWrapper">
+            <div class="line-numbers" id="lineNumbers">1</div>
+            <textarea
+                id="codeInput"
+                class="code-input"
+                placeholder="Напишите код на Python..."
+                spellcheck="false"
+            ></textarea>
         </div>
-    </div>
-    <div class="editor-output">
-        <pre id="codeOutput" class="output-content"></pre>
-    </div>
+        <div class="output-header">
+            <div class="output-title">Вывод</div>
+            <div class="editor-status" id="editorStatus">
+                <span class="status-text">Готов к запуску</span>
+            </div>
+        </div>
+        <div class="editor-output">
+            <pre id="codeOutput" class="output-content"></pre>
+        </div>
     </div>
 </div>

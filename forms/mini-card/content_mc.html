@@ -2,11 +2,45 @@
     <div class="mc-content-header">
         <button class="mc-back-button" id="mcBackBtn" aria-label="Назад">
             <i class="ci-Arrow_Left_MD"></i>
+            <span>Назад</span>
         </button>
-        <h1 class="mc-content-title" id="mcContentTitle">Название карточки</h1>
+        <div class="mc-content-heading">
+            <span class="mc-content-badge" id="mcContentAuthor">Материал InBook</span>
+            <h1 class="mc-content-title" id="mcContentTitle">Название карточки</h1>
+        </div>
     </div>
+
     <div class="mc-content-body">
-        <p>Содержимое карточки</p>
+        <div class="mc-lesson-card">
+            <h2>Конспект и задача</h2>
+            <p>Изучите ключевую идею темы и проверьте решение на Python во встроенной среде ниже. Код выполняется локально в браузере через Pyodide — можно свободно экспериментировать с входными данными.</p>
+        </div>
+
+        <!-- Панель управления редактором (видна только администратору) -->
+        <div class="admin-editor-panel" id="adminEditorPanel" style="display:none;">
+            <div class="admin-editor-panel-info">
+                <span class="admin-editor-kicker">Управление редактором (админ)</span>
+                <span class="admin-editor-summary" id="adminEditorSummary">Редактор активен · Режим: Edit</span>
+            </div>
+
+            <div class="admin-editor-controls">
+                <button type="button" class="btn-ceramic" id="addEditorBtn">
+                    <i class="ci-Add_Plus"></i>
+                    <span>Добавить редактор</span>
+                </button>
+
+                <div class="editor-mode-toggle" id="editorModeToggle" role="group" aria-label="Режим взаимодействия с редактором">
+                    <button type="button" class="editor-mode-btn active" data-editor-mode="edit">Edit</button>
+                    <button type="button" class="editor-mode-btn" data-editor-mode="read-only">Read-only</button>
+                </div>
+
+                <button type="button" class="btn-primary" id="saveEditorSettingsBtn">
+                    <i class="ci-Check"></i>
+                    <span>Сохранить настройки</span>
+                </button>
+            </div>
+        </div>
+
         <div id="codeEditorPlaceholder"></div>
     </div>
 </div>

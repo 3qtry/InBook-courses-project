@@ -1,127 +1,143 @@
-/* Личный кабинет (профиль, меню, редактирование) */
-/* Горизонтальное меню */
+/* ============================================================
+   Личный кабинет — Матовая керамика
+   ============================================================ */
+.profile-layout {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
 .profile-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 24px;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 16px;
 }
 
 .profile-header h1 {
     margin: 0;
-    font-size: 29px;
-    font-weight: 600;
+    font-size: clamp(26px, 3vw, 32px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
 }
 
 .profile-menu ul {
     display: flex;
     list-style: none;
-    padding: 0;
+    padding: 6px;
     margin: 0;
-    gap: 0;
+    gap: 6px;
+    border-radius: var(--radius);
+    background: var(--bg-surface);
+    box-shadow: var(--ceramic-inset);
 }
 
 .profile-menu-item {
-    padding: 8px 20px;
+    padding: 9px 18px;
+    border-radius: var(--radius-sm);
     cursor: pointer;
-    font-weight: 500;
+    font-weight: 600;
     color: var(--text-secondary);
-    border-right: 1px solid var(--border-color);
-    transition: background-color var(--transition), color var(--transition);
+    transition: background-color var(--transition), color var(--transition), box-shadow var(--transition);
     user-select: none;
-    font-size: 15px;
-}
-
-.profile-menu-item:last-child {
-    border-right: none;
+    font-size: 14px;
 }
 
 .profile-menu-item:hover {
-    background-color: var(--menu-hover-color);
     color: var(--text-primary);
 }
 
 .profile-menu-item.active {
     background-color: var(--accent-color);
     color: var(--text-third);
+    box-shadow: var(--accent-shadow);
 }
 
-.profile-menu-item.active:hover {
-    background-color: var(--accent-hover);
-}
-
-/* Вкладки внутри ЛК */
 .profile-tab {
-    animation: fadeIn 0.25s ease;
-    padding-top: 8px;
+    animation: fadeIn 0.22s ease;
 }
 
-.profile-tab p {
+.profile-tab > p {
+    padding: 28px;
+    border-radius: var(--radius-lg);
+    background: var(--bg-surface);
+    box-shadow: var(--ceramic-shadow-sm);
+    border: 1px solid var(--border-color);
     color: var(--text-secondary);
-    font-size: 16px;
+    font-size: 15px;
 }
 
 /* Форма редактирования профиля */
 .profile-edit-form {
-    background: var(--bg-secondary);
-    padding: 24px 28px;
-    border-radius: var(--radius);
+    background: var(--bg-surface);
+    padding: 28px 32px;
+    border-radius: var(--radius-xl);
     border: 1px solid var(--border-color);
-    max-width: 600px;
+    box-shadow: var(--ceramic-shadow);
+    max-width: 640px;
 }
 
 .profile-field-group {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 16px;
-    margin-bottom: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-color);
     flex-wrap: wrap;
 }
+
+.profile-field-group:last-of-type {
+    border-bottom: none;
+}
+
 .profile-field-group label {
-    min-width: 130px;
-    font-weight: 500;
+    min-width: 140px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
     color: var(--text-secondary);
     flex-shrink: 0;
 }
+
 .profile-field-value {
     color: var(--text-primary);
     font-size: 16px;
-    padding: 6px 0;
-    margin-left: auto;          /* прижимаем к правому краю */
-    text-align: right;          /* выравнивание текста вправо */
-    min-width: 100px;
+    font-weight: 600;
+    margin-left: auto;
+    text-align: right;
 }
+
 .profile-field-group input {
     width: 300px;
     max-width: 100%;
-    padding: 8px 12px;
+    padding: 10px 14px;
     border: 1px solid var(--border-color);
-    border-radius: var(--radius);
-    background-color: var(--bg-primary);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-surface);
+    box-shadow: var(--ceramic-inset);
     color: var(--text-primary);
     font-size: 15px;
     transition: border-color var(--transition);
-    margin-left: auto;          /* прижимаем к правому краю */
+    margin-left: auto;
 }
+
 .profile-field-group input:focus {
     outline: none;
     border-color: var(--accent-color);
 }
 
-/* Блок с паролями (появляется при редактировании) */
 #passwordEditBlock {
-    border-top: 1px dashed var(--border-color);
-    padding-top: 14px;
-    margin-top: 6px;
+    border-top: 1px dashed var(--border-strong);
+    padding-top: 12px;
+    margin-top: 8px;
 }
 
-#passwordEditBlock .profile-field-group {
-    margin-bottom: 10px;
-}
-
-/* Кнопки действий в профиле */
 .profile-actions {
     display: flex;
     justify-content: space-between;
@@ -131,60 +147,224 @@
     gap: 12px;
 }
 
-.profile-actions-left {
-    display: flex;
-    gap: 12px;
-}
-
+.profile-actions-left,
 .profile-actions-right {
     display: flex;
-    gap: 12px;
-}
-
-#saveProfileBtn {
-    background-color: var(--accent-color);
-    font-weight: 600;
-    font-size: 14px;
-}
-
-#saveProfileBtn:hover:not(:disabled) {
-    background-color: var(--accent-hover);
+    gap: 10px;
+    flex-wrap: wrap;
 }
 
 #saveProfileBtn:disabled {
-    background-color: #A5B4FC;
+    opacity: 0.5;
     cursor: not-allowed;
-    opacity: 0.6;
 }
 
 .btn-logout {
-    background-color: rgba(184, 54, 54, 0.8) !important;
-    font-weight: 600;
-    font-size: 14px;
-    padding: 10px 32px;
+    background-color: var(--status-danger) !important;
+    color: #FDF5F5 !important;
+    box-shadow: none !important;
+    padding: 10px 26px;
 }
 
 .btn-logout:hover {
-    background-color: #b83636 !important;
+    background-color: var(--status-danger-hover) !important;
 }
 
 .btn-cancel {
-    flex: 0 0 auto;
-    display: flex;
+    display: inline-flex;
     justify-content: center;
     align-items: center;
-    padding: 14px 28px;
-    background: transparent;
+    padding: 10px 22px;
+    background: var(--bg-surface);
     border: 1px solid var(--border-color);
-    border-radius: 8px;
-    font-weight: 600;
+    box-shadow: var(--ceramic-shadow-sm);
+    border-radius: var(--radius);
+    font-weight: 700;
     font-size: 14px;
     color: var(--text-secondary);
     cursor: pointer;
-    transition: background 0.2s, border-color 0.2s, color 0.2s;
+    transition: color var(--transition), transform var(--transition), box-shadow var(--transition);
 }
 
 .btn-cancel:hover {
-    background: var(--bg-secondary);
-    border-color: var(--text-secondary);
+    color: var(--text-primary);
+    transform: translateY(-1px);
+    box-shadow: var(--ceramic-shadow);
+}
+
+/* ============================================================
+   Вкладка «Достижения» в личном кабинете
+   ============================================================ */
+.achievements-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.achievements-toolbar-copy h2 {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+}
+
+.achievements-toolbar-copy p {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.achievement-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 22px;
+    border-radius: var(--radius-lg);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--ceramic-shadow-sm);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.achievement-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--ceramic-shadow);
+}
+
+.achievement-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.achievement-media {
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    overflow: hidden;
+    background: var(--bg-surface);
+    box-shadow: var(--ceramic-inset);
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+}
+
+.achievement-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.achievement-media-placeholder i {
+    font-size: 28px;
+    color: var(--accent-color);
+}
+
+.achievement-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.achievement-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-surface);
+    box-shadow: var(--ceramic-shadow-sm);
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 15px;
+    transition: background-color var(--transition), color var(--transition), transform var(--transition);
+}
+
+.achievement-action-btn:hover {
+    background: var(--accent-color);
+    border-color: transparent;
+    color: var(--text-third);
+    transform: translateY(-1px);
+}
+
+.achievement-action-delete:hover {
+    background: var(--status-danger);
+    color: #FDF5F5;
+}
+
+.achievement-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.achievement-card-body h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+}
+
+.achievement-desc {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--text-secondary);
+}
+
+.achievement-condition {
+    margin-top: auto;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface);
+    box-shadow: var(--ceramic-inset);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.achievement-condition-label {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent-color);
+}
+
+.achievement-condition-text {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.4;
+}
+
+.achievement-empty {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 40px 24px;
+    border-radius: var(--radius-lg);
+    background: var(--bg-surface);
+    box-shadow: var(--ceramic-inset);
+    color: var(--text-secondary);
+}
+
+.achievement-empty i {
+    font-size: 30px;
+    color: var(--accent-color);
 }
