@@ -18,13 +18,17 @@
 }
 
 .modal-window {
-    background-color: var(--bg-surface);
+    background-color: var(--bg-surface-solid);
+    background-image: var(--glass-sheen);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
     color: var(--text-primary);
     max-width: 480px;
     width: 100%;
     padding: 32px 34px;
     border-radius: var(--radius-xl);
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-highlight);
     position: relative;
     animation: fadeIn 0.16s ease;
     transition: background-color var(--transition), color var(--transition);

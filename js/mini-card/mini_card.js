@@ -63,6 +63,9 @@ function openCardPage(title, cardId, authorName) {
     if (typeof window.destroyHero3D === 'function') {
         window.destroyHero3D();
     }
+    if (window.InBookCarousel) {
+        window.InBookCarousel.destroy();
+    }
 
     const contentArea = document.getElementById('contentArea');
     if (!contentArea) return;

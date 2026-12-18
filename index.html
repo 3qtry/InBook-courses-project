@@ -8,59 +8,47 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Все стили -->
-    <link rel="stylesheet" href="assets/css/main_styles.css?v=4">
+    <link rel="stylesheet" href="assets/css/main_styles.css?v=8">
 </head>
 <body>
     <div class="app-container">
-        <!-- Шапка (верхняя панель) -->
+        <!-- Верхняя плавающая панель с горизонтальной навигацией (Liquid Glass) -->
         <header class="header">
-            <div class="header-left">
-                <button class="btn-icon sidebar-toggle" id="sidebarToggle" aria-label="Открыть меню">
-                    <i class="ci-Hamburger_MD"></i>
-                </button>
-                <a href="#" class="site-title" id="homeLink">
-                    <span class="brand-mark" aria-hidden="true">
-                        <span class="brand-dot"></span>
-                    </span>
-                    <span class="brand-text">InBook</span>
-                    <span class="brand-tag">информатика</span>
-                </a>
-            </div>
-            <div class="header-right">
-                <button class="btn-icon" id="themeToggle" aria-label="Сменить тему" title="Сменить тему">
-                    <i class="ci-Sun"></i>
-                </button>
-                <button class="btn-icon" id="infoBtn" aria-label="О платформе" title="О платформе">
-                    <i class="ci-Info"></i>
-                </button>
-                <button class="btn-primary" id="authBtn">Вход</button>
+            <div class="header-inner">
+                <div class="header-left">
+                    <a href="#" class="site-title" id="homeLink">
+                        <span class="brand-mark" aria-hidden="true">
+                            <span class="brand-dot"></span>
+                        </span>
+                        <span class="brand-text">InBook</span>
+                    </a>
+                </div>
+
+                <nav class="floating-nav" aria-label="Основная навигация">
+                    <ul class="menu">
+                        <li class="menu-item active" data-tab="home"><i class="ci-House_02"></i><span>Главная</span></li>
+                        <li class="menu-item" data-tab="textbook"><i class="ci-Book"></i><span>Учебник</span></li>
+                        <li class="menu-item" data-tab="practice"><i class="ci-Notebook"></i><span>Практика</span></li>
+                        <li class="menu-item" data-tab="tests"><i class="ci-Chart_Bar_Horizontal_01"></i><span>Тесты</span></li>
+                        <li class="menu-item" data-tab="collections"><i class="ci-Folders"></i><span>Подборки</span></li>
+                        <li class="menu-item" data-tab="articles"><i class="ci-More_Grid_Big"></i><span>Статьи</span></li>
+                    </ul>
+                </nav>
+
+                <div class="header-right">
+                    <button class="btn-icon" id="themeToggle" aria-label="Сменить тему" title="Сменить тему">
+                        <i class="ci-Sun"></i>
+                    </button>
+                    <button class="btn-icon" id="infoBtn" aria-label="О платформе" title="О платформе">
+                        <i class="ci-Info"></i>
+                    </button>
+                    <button class="btn-primary" id="authBtn">Вход</button>
+                </div>
             </div>
         </header>
 
-        <!-- Оверлей для мобильного меню -->
-        <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
-
-        <!-- Основная часть: боковое меню + контент -->
+        <!-- Основная контентная область на всю ширину -->
         <main class="main-layout">
-            <nav class="sidebar" id="sidebar" aria-label="Основная навигация">
-                <div class="sidebar-group-label">Обучение</div>
-                <ul class="menu">
-                    <li class="menu-item active" data-tab="home"><i class="ci-House_02"></i><span>Главная</span></li>
-                    <li class="menu-item" data-tab="textbook"><i class="ci-Book"></i><span>Учебник</span></li>
-                    <li class="menu-item" data-tab="practice"><i class="ci-Notebook"></i><span>Практика</span></li>
-                    <li class="menu-item" data-tab="tests"><i class="ci-Chart_Bar_Horizontal_01"></i><span>Тесты</span></li>
-                    <li class="menu-item" data-tab="collections"><i class="ci-Folders"></i><span>Подборки</span></li>
-                    <li class="menu-item" data-tab="articles"><i class="ci-More_Grid_Big"></i><span>Статьи</span></li>
-                </ul>
-
-                <div class="sidebar-footer">
-                    <div class="sidebar-note">
-                        <div class="sidebar-note-title">Среда Python</div>
-                        <p class="sidebar-note-text">Запуск кода прямо в браузере через Pyodide без установки.</p>
-                    </div>
-                </div>
-            </nav>
-
             <section class="content" id="contentArea">
                 <!-- Контент рендерится динамически -->
             </section>
@@ -137,15 +125,16 @@
         </div>
     </div>
 
-    <script src="js/auth.js?v=3"></script>
-    <script src="js/scene3d.js?v=4"></script>
-    <script src="js/general_modules_app.js?v=3"></script>
-    <script src="js/app.js?v=3"></script>
-    <script src="js/profile/profile.js?v=3"></script>
-    <script src="js/profile/profile_menu.js?v=3"></script>
-    <script src="js/mini-card/mini_card.js?v=3"></script>
-    <script src="js/mini-card/create_mc.js?v=3"></script>
-    <script src="js/mini-card/edit_mc.js?v=3"></script>
-    <script src="js/mini-card/code_editor.js?v=3"></script>
+    <script src="js/auth.js?v=7"></script>
+    <script src="js/scene3d.js?v=7"></script>
+    <script src="js/carousel3d.js?v=7"></script>
+    <script src="js/general_modules_app.js?v=7"></script>
+    <script src="js/app.js?v=7"></script>
+    <script src="js/profile/profile.js?v=7"></script>
+    <script src="js/profile/profile_menu.js?v=7"></script>
+    <script src="js/mini-card/mini_card.js?v=7"></script>
+    <script src="js/mini-card/create_mc.js?v=7"></script>
+    <script src="js/mini-card/edit_mc.js?v=7"></script>
+    <script src="js/mini-card/code_editor.js?v=7"></script>
 </body>
 </html>

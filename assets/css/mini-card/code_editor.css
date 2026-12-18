@@ -10,7 +10,11 @@
     padding: 18px 22px;
     border-radius: var(--radius-lg);
     background: var(--bg-surface);
-    border: 1px solid var(--border-color);
+    background-image: var(--glass-sheen);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-highlight);
 }
 
 .admin-editor-panel-info {
@@ -171,9 +175,13 @@
 }
 
 .code-editor-container {
-    border: 1px solid var(--border-color);
+    border: 1px solid var(--glass-border);
     border-radius: var(--radius-lg);
     background: var(--bg-surface);
+    background-image: var(--glass-sheen);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    box-shadow: var(--glass-highlight);
     padding: 20px;
     display: flex;
     flex-direction: column;

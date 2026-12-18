@@ -126,7 +126,7 @@
         const ctx = canvas.getContext('2d');
         if (!ctx) return;
 
-        const hero = canvas.closest('.home-hero') || canvas.parentElement;
+        const hero = canvas.closest('.landing-hero') || canvas.closest('.home-hero') || canvas.parentElement;
 
         // Композиция: матовое керамическое кольцо + анодированное ядро + 3D-узлы графа
         const torusMesh = createSculptedTorus(1.12, 0.26, 30, 10, 'ceramic');

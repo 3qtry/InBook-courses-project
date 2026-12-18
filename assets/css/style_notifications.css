@@ -24,9 +24,13 @@
     border-radius: var(--radius);
     font-size: 14px;
     font-weight: 600;
-    background: var(--bg-surface);
+    background: var(--bg-surface-solid);
+    background-image: var(--glass-sheen);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
     color: var(--text-primary);
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-highlight);
     animation: slideInRight 0.22s ease forwards;
     pointer-events: auto;
     max-width: 100%;

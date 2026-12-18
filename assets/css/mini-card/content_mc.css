@@ -80,7 +80,11 @@
     padding: 24px 28px;
     border-radius: var(--radius-lg);
     background: var(--bg-surface);
-    border: 1px solid var(--border-color);
+    background-image: var(--glass-sheen);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-highlight);
     display: flex;
     flex-direction: column;
     gap: 10px;

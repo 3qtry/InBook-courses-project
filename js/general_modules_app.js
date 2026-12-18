@@ -7,9 +7,10 @@
         contentArea.scrollTop = 0;
         window.scrollTo(0, 0);
 
-        // Останавливаем 3D-сцену при уходе с главной
-        if (tabId !== 'home' && typeof window.destroyHero3D === 'function') {
-            window.destroyHero3D();
+        // Останавливаем 3D-сцену и карусель при уходе с главной
+        if (tabId !== 'home') {
+            if (typeof window.destroyHero3D === 'function') window.destroyHero3D();
+            if (window.InBookCarousel) window.InBookCarousel.destroy();
         }
 
         // Снимаем активный класс
@@ -27,7 +28,6 @@
             return;
         }
 
-        // Остальные вкладки
         const tabContent = {
             home: getHomeContent(),
             collections: getCollectionsContent(),
@@ -35,8 +35,9 @@
         };
         contentArea.innerHTML = tabContent[tabId] || '<div class="page-container"><h1>Страница не найдена</h1><p>Извините, такой вкладки нет.</p></div>';
 
-        if (tabId === 'home' && typeof window.initHero3D === 'function') {
-            window.initHero3D('hero3dCanvas');
+        if (tabId === 'home') {
+            if (typeof window.initHero3D === 'function') window.initHero3D('hero3dCanvas');
+            if (window.InBookCarousel) window.InBookCarousel.init();
         }
     };
 
@@ -44,129 +45,114 @@
         const isLoggedIn = window.__auth && window.__auth.isLoggedIn();
         const greeting = isLoggedIn
             ? `С возвращением, ${escapeHtml(window.__auth.getLogin() || '')}`
-            : 'Системный учебник по информатике';
+            : 'Информатика без жёстких рамок';
         const supportingText = isLoggedIn
-            ? 'Продолжайте изучать теорию, закрепляйте алгоритмы на задачах и запускайте Python прямо в браузере.'
-            : 'Спокойное пространство для подготовки к информатике: структурированный учебник, практические задачи и встроенная среда Python.';
+            ? 'Продолжайте движение по курсам, листайте 3D-витрину материалов и проверяйте алгоритмы в встроенном Python.'
+            : 'Свободное учебное пространство для алгоритмов, подготовки к экзамену и практики на Python прямо в браузере.';
         const kickerText = isLoggedIn
             ? 'Личное пространство обучения'
-            : 'Информатика · Алгоритмы · Python';
+            : 'InBook · Информатика · Python';
+
+        const carouselHtml = window.InBookCarousel ? window.InBookCarousel.getMarkup() : '';
 
         return `
-            <div class="home-dashboard">
-                <section class="home-hero">
-                    <div class="home-hero-copy">
-                        <span class="home-kicker-pill">
+            <div class="home-landing">
+                <!-- Свободный открытый Hero без коробок и жёсткой сетки -->
+                <section class="landing-hero">
+                    <div class="landing-hero-copy">
+                        <span class="liquid-pill-badge">
                             <span class="home-kicker-dot" aria-hidden="true"></span>
                             ${kickerText}
                         </span>
-                        <h1>${greeting}</h1>
-                        <p class="home-hero-desc">${supportingText}</p>
-                        <div class="home-actions">
+                        <h1 class="landing-display">${greeting}</h1>
+                        <p class="landing-lead">${supportingText}</p>
+
+                        <div class="landing-cta-row">
                             <button class="btn-primary home-action" data-home-tab="textbook">
                                 <i class="ci-Book"></i>
                                 <span>Начать обучение</span>
                             </button>
-                            <button class="btn-ceramic home-action" data-home-tab="practice">
-                                <i class="ci-Notebook"></i>
-                                <span>Перейти к практике</span>
+                            <button class="liquid-btn home-action" data-home-tab="practice">
+                                <i class="ci-Code"></i>
+                                <span>Открыть практику</span>
                             </button>
                         </div>
-                        <div class="home-stats">
-                            <div class="home-stat">
-                                <strong>27 тем</strong>
-                                <span>База ЕГЭ и CS</span>
-                            </div>
-                            <div class="home-stat">
-                                <strong>Python</strong>
-                                <span>Pyodide в браузере</span>
-                            </div>
-                            <div class="home-stat">
-                                <strong>3 режима</strong>
-                                <span>Теория, код, тесты</span>
-                            </div>
-                        </div>
                     </div>
 
-                    <div class="home-hero-stage">
+                    <div class="landing-hero-visual">
+                        <div class="floating-glass-chip chip-top-left">
+                            <i class="ci-Book"></i>
+                            <span><strong>27 тем</strong> · База ЕГЭ</span>
+                        </div>
                         <canvas id="hero3dCanvas" class="hero-3d-canvas" aria-label="Интерактивная 3D-скульптура InBook"></canvas>
-                        <span class="hero-3d-caption">интерактивный 3D-объект · наведите или потяните</span>
+                        <div class="floating-glass-chip chip-bottom-right">
+                            <i class="ci-Play"></i>
+                            <span><strong>Pyodide</strong> · Python в браузере</span>
+                        </div>
                     </div>
                 </section>
 
-                <section class="home-section">
-                    <div class="home-section-heading">
+                <!-- 3D-карусель курсов по референсу ref3 вместо статичной сетки -->
+                <section class="landing-carousel-section">
+                    <div class="landing-carousel-head">
                         <div>
-                            <span class="home-kicker">Навигация</span>
-                            <h2>Выберите свой маршрут</h2>
+                            <span class="home-kicker">Витрина курсов</span>
+                            <h2>Выберите направление</h2>
                         </div>
+                        <p class="landing-carousel-hint">Потяните карточки мышью, нажмите на соседнюю или кликните по центру, чтобы открыть материал</p>
                     </div>
-                    <div class="home-routes">
-                        ${renderHomeRoute('ci-Book', 'Учебник', 'Теория и структурированные конспекты', 'textbook')}
-                        ${renderHomeRoute('ci-Notebook', 'Практика', 'Задачи на Python и разбор решений', 'practice')}
-                        ${renderHomeRoute('ci-Chart_Bar_Horizontal_01', 'Тесты', 'Тренировочные варианты и самопроверка', 'tests')}
-                        ${renderHomeRoute('ci-Folders', 'Подборки', 'Тематические треки по уровням', 'collections')}
-                        ${renderHomeRoute('ci-More_Grid_Big', 'Статьи', 'Разборы сложных тем и советы', 'articles')}
-                        ${renderHomeRoute('ci-Heart_01', 'Избранное', 'Сохранённые материалы для повторения', 'collections')}
-                    </div>
+                    ${carouselHtml}
                 </section>
 
-                <section class="home-section">
-                    <div class="home-section-heading">
-                        <div>
-                            <span class="home-kicker">Первый шаг</span>
-                            <h2>Начните с одного материала</h2>
+                <!-- Свободный блок быстрых переходов (жидкие капсулы) + живой сниппет Python -->
+                <section class="landing-flow-band">
+                    <div class="landing-pills-cluster">
+                        <span class="home-kicker">Быстрые переходы</span>
+                        <h2>Все разделы под рукой</h2>
+                        <div class="liquid-pills-cloud">
+                            <button class="liquid-route-pill" data-home-tab="textbook">
+                                <i class="ci-Book"></i>
+                                <span>Учебник</span>
+                                <small>Теория</small>
+                            </button>
+                            <button class="liquid-route-pill" data-home-tab="practice">
+                                <i class="ci-Notebook"></i>
+                                <span>Практика</span>
+                                <small>Задачи</small>
+                            </button>
+                            <button class="liquid-route-pill" data-home-tab="tests">
+                                <i class="ci-Chart_Bar_Horizontal_01"></i>
+                                <span>Тесты</span>
+                                <small>Срез ЕГЭ</small>
+                            </button>
+                            <button class="liquid-route-pill" data-home-tab="collections">
+                                <i class="ci-Folders"></i>
+                                <span>Подборки</span>
+                                <small>Треки</small>
+                            </button>
+                            <button class="liquid-route-pill" data-home-tab="articles">
+                                <i class="ci-More_Grid_Big"></i>
+                                <span>Статьи</span>
+                                <small>Разборы</small>
+                            </button>
                         </div>
-                        <button class="home-text-link" data-home-tab="textbook">
-                            <span>Открыть весь учебник</span>
-                            <i class="ci-Arrow_Right_02"></i>
-                        </button>
                     </div>
-                    <div class="home-sample-cards">
-                        <button class="home-sample-card" data-home-tab="textbook">
-                            <div class="sample-card-top">
-                                <span class="sample-label">Теория</span>
-                                <span class="sample-meta">№ 01 · 25 мин</span>
-                            </div>
-                            <div>
-                                <strong>Графы и кратчайшие пути</strong>
-                                <small>Понятные схемы, таблицы смежности и алгоритм Дейкстры шаг за шагом.</small>
-                            </div>
-                            <div class="sample-card-footer">
-                                <span>Открыть раздел</span>
-                                <i class="ci-Arrow_Right_02"></i>
-                            </div>
-                        </button>
 
-                        <button class="home-sample-card" data-home-tab="practice">
-                            <div class="sample-card-top">
-                                <span class="sample-label sample-label-green">Практика</span>
-                                <span class="sample-meta">№ 15 · 12 задач</span>
-                            </div>
-                            <div>
-                                <strong>Алгебра логики на Python</strong>
-                                <small>Перебор параметров, побитовые операции и проверка выражений в редакторе.</small>
-                            </div>
-                            <div class="sample-card-footer">
-                                <span>Решать задачи</span>
+                    <div class="landing-sandbox-teaser">
+                        <div class="teaser-top">
+                            <span class="teaser-dot"></span>
+                            <span class="teaser-label">Встроенный Python · Pyodide</span>
+                        </div>
+                        <pre class="teaser-code"><code>def shortest_path(graph, start):
+    dist = {start: 0}
+    return dist</code></pre>
+                        <div class="teaser-bottom">
+                            <span>Код выполняется локально без установки</span>
+                            <button class="home-text-link" data-open-sandbox="true">
+                                <span>Попробовать</span>
                                 <i class="ci-Arrow_Right_02"></i>
-                            </div>
-                        </button>
-
-                        <button class="home-sample-card" data-home-tab="tests">
-                            <div class="sample-card-top">
-                                <span class="sample-label sample-label-orange">Тест</span>
-                                <span class="sample-meta">№ 27 · 40 мин</span>
-                            </div>
-                            <div>
-                                <strong>Проверочный мини-вариант</strong>
-                                <small>Короткий срез по ключевым темам для оценки текущего уровня знаний.</small>
-                            </div>
-                            <div class="sample-card-footer">
-                                <span>Пройти тест</span>
-                                <i class="ci-Arrow_Right_02"></i>
-                            </div>
-                        </button>
+                            </button>
+                        </div>
                     </div>
                 </section>
             </div>
@@ -301,19 +287,6 @@
         `;
     }
 
-    function renderHomeRoute(icon, title, description, tab) {
-        return `
-            <button class="home-route" data-home-tab="${tab}">
-                <span class="home-route-icon"><i class="${icon}"></i></span>
-                <span class="home-route-copy">
-                    <strong>${title}</strong>
-                    <small>${description}</small>
-                </span>
-                <i class="ci-Arrow_Right_02 home-route-arrow"></i>
-            </button>
-        `;
-    }
-
     function escapeHtml(value) {
         const div = document.createElement('div');
         div.textContent = value;
@@ -326,13 +299,18 @@
             window.switchTab(action.dataset.homeTab);
             return;
         }
+        const sandboxBtn = event.target.closest('[data-open-sandbox]');
+        if (sandboxBtn && typeof window.openCardPage === 'function') {
+            window.openCardPage('Песочница Python · Старт', 'demo-tb-1', 'Pyodide IDE');
+            return;
+        }
         const articleEl = event.target.closest('[data-open-article]');
         if (articleEl && typeof window.openCardPage === 'function') {
             window.openCardPage(articleEl.dataset.openArticle, 'article-preview');
         }
     });
 
-    // Функция показа уведомлений (общая для profile.js и profile_menu.js)
+    // Функция показа уведомлений
     window.showNotification = function(message, type = 'success') {
         let container = document.querySelector('.notification-container');
         if (!container) {
