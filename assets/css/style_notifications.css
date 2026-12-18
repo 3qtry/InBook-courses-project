@@ -1,5 +1,5 @@
 /* ============================================================
-   Уведомления — Матовая керамика (WCAG AA/AAA)
+   Уведомления — Плоские, без теней (WCAG AA/AAA)
    ============================================================ */
 .notification-container {
     position: fixed;
@@ -26,9 +26,8 @@
     font-weight: 600;
     background: var(--bg-surface);
     color: var(--text-primary);
-    border: 1px solid var(--border-color);
-    box-shadow: var(--ceramic-shadow);
-    animation: slideInRight 0.25s ease forwards;
+    border: 1px solid var(--border-strong);
+    animation: slideInRight 0.22s ease forwards;
     pointer-events: auto;
     max-width: 100%;
     gap: 12px;
@@ -73,7 +72,7 @@
 .msg-welcome.removing,
 .msg-logout.removing,
 .msg-error.removing {
-    animation: slideOutRight 0.25s ease forwards;
+    animation: slideOutRight 0.22s ease forwards;
 }
 
 @keyframes slideInRight {

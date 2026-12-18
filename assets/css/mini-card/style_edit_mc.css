@@ -16,20 +16,18 @@
     justify-content: center;
     width: 34px;
     height: 34px;
-    background: var(--bg-surface);
+    background: var(--bg-primary);
     border: 1px solid var(--border-color);
-    box-shadow: var(--ceramic-shadow-sm);
-    border-radius: 12px;
+    border-radius: 10px;
     cursor: pointer;
     color: var(--text-secondary);
-    transition: background-color var(--transition), color var(--transition), transform var(--transition);
+    transition: background-color var(--transition), color var(--transition), border-color var(--transition);
 }
 
 .card-actions button:hover {
     background: var(--accent-color);
     border-color: transparent;
     color: var(--text-third);
-    transform: translateY(-1px);
 }
 
 .card-actions button i {
@@ -70,15 +68,14 @@
 .edit-card-form input[type="text"],
 .edit-card-form input[type="email"] {
     padding: 12px 14px;
-    background: var(--bg-surface);
-    box-shadow: var(--ceramic-inset);
+    background: var(--bg-primary);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-sm);
     font-size: 14px;
     color: var(--text-primary);
     width: 100%;
     outline: none;
-    transition: border-color var(--transition);
+    transition: border-color var(--transition), background-color var(--transition);
 }
 
 .edit-card-form input::placeholder {
@@ -87,6 +84,7 @@
 
 .edit-card-form input:focus {
     border-color: var(--accent-color);
+    background: var(--bg-elevated);
 }
 
 .edit-card-form .form-actions {
@@ -111,22 +109,21 @@
     justify-content: center;
     align-items: center;
     padding: 12px 24px;
-    background: var(--bg-surface);
+    background: var(--bg-primary);
     border: 1px solid var(--border-color);
-    box-shadow: var(--ceramic-shadow-sm);
     border-radius: var(--radius);
     font-weight: 700;
     font-size: 14px;
     color: var(--text-secondary);
     cursor: pointer;
-    transition: color var(--transition), transform var(--transition), box-shadow var(--transition);
+    transition: color var(--transition), border-color var(--transition), background-color var(--transition);
 }
 
 .edit-card-form .cancel-button:hover,
 .delete-modal-actions .btn-secondary:hover {
     color: var(--text-primary);
-    transform: translateY(-1px);
-    box-shadow: var(--ceramic-shadow);
+    background: var(--bg-elevated);
+    border-color: var(--border-strong);
 }
 
 /* Модальное окно удаления */
@@ -160,12 +157,11 @@
     font-weight: 700;
     font-size: 14px;
     cursor: pointer;
-    transition: background-color var(--transition), transform var(--transition);
+    transition: background-color var(--transition);
 }
 
 .delete-modal-actions .btn-danger:hover {
     background: var(--status-danger-hover);
-    transform: translateY(-1px);
 }
 
 #deleteCardModal .modal-close {

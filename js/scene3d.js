@@ -98,12 +98,11 @@
             };
         }
         return {
-            ceramic: hexToRgb('#9B9AA8'),
+            ceramic: hexToRgb('#B4B4C2'),
             accent: hexToRgb('#3C4B8C'),
             plum: hexToRgb('#785274'),
-            stroke: 'rgba(255, 255, 255, 0.22)',
-            shadow: 'rgba(72, 71, 90, 0.20)',
-            glow: 'rgba(60, 75, 140, 0.16)',
+            stroke: 'rgba(255, 255, 255, 0.28)',
+            glow: 'rgba(60, 75, 140, 0.10)',
             nodeLine: 'rgba(60, 75, 140, 0.24)'
         };
     }
@@ -233,22 +232,13 @@
             const scale = Math.min(w, h) * 1.18;
 
             // Мягкое студийное свечение
-            const glow = ctx.createRadialGradient(cx, cy, 8, cx, cy, scale * 0.48);
+            const glow = ctx.createRadialGradient(cx, cy, 8, cx, cy, scale * 0.46);
             glow.addColorStop(0, palette.glow);
             glow.addColorStop(1, 'rgba(0,0,0,0)');
             ctx.fillStyle = glow;
             ctx.beginPath();
-            ctx.arc(cx, cy, scale * 0.48, 0, Math.PI * 2);
+            ctx.arc(cx, cy, scale * 0.46, 0, Math.PI * 2);
             ctx.fill();
-
-            // Мягкая контактная тень на керамической поверхности
-            const shadowScale = 1 - Math.sin(t * 1.4) * 0.04;
-            ctx.save();
-            ctx.fillStyle = palette.shadow;
-            ctx.beginPath();
-            ctx.ellipse(cx, h - 22, 68 * shadowScale, 13 * shadowScale, 0, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.restore();
 
             // Проекция узлов и рёбер графа вокруг кольца
             const projNodes = graphNodes.map(pt => {

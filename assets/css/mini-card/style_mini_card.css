@@ -1,5 +1,5 @@
 /* ============================================================
-   Мини-карточки курсов — Матовая керамика
+   Мини-карточки курсов — Плоские чистые слои без теней
    ============================================================ */
 .card {
     display: flex;
@@ -12,16 +12,15 @@
     min-height: 206px;
     background: var(--bg-surface);
     border: 1px solid var(--border-color);
-    box-shadow: var(--ceramic-shadow-sm);
     border-radius: var(--radius-lg);
     cursor: pointer;
-    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    transition: transform var(--transition), background-color var(--transition), border-color var(--transition);
 }
 
 .card:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--ceramic-shadow-hover);
-    border-color: var(--border-strong);
+    transform: translateY(-2px);
+    background: var(--bg-elevated);
+    border-color: var(--accent-color);
 }
 
 /* === Шапка карточки === */
@@ -74,15 +73,14 @@
     display: inline-flex;
     justify-content: center;
     align-items: center;
-    width: 36px;
-    height: 36px;
-    background: var(--bg-surface);
-    border-radius: 12px;
+    width: 34px;
+    height: 34px;
+    background: var(--bg-primary);
+    border-radius: 10px;
     border: 1px solid var(--border-color);
-    box-shadow: var(--ceramic-shadow-sm);
     cursor: pointer;
     flex-shrink: 0;
-    transition: background-color var(--transition), color var(--transition), box-shadow var(--transition), transform var(--transition);
+    transition: background-color var(--transition), color var(--transition), border-color var(--transition);
 }
 
 .wishlist-button i {
@@ -94,7 +92,6 @@
 .wishlist-button:hover {
     background: var(--accent-color);
     border-color: transparent;
-    transform: translateY(-1px);
 }
 
 .wishlist-button:hover i {
@@ -104,7 +101,6 @@
 .wishlist-button.active {
     background: var(--status-danger);
     border-color: transparent;
-    box-shadow: inset 1px 1px 3px rgba(255, 255, 255, 0.22);
 }
 
 .wishlist-button.active i {
@@ -117,7 +113,7 @@
     flex-direction: row;
     align-items: center;
     flex-wrap: wrap;
-    gap: 8px 10px;
+    gap: 6px 7px;
     width: 100%;
 }
 
@@ -125,7 +121,7 @@
     margin-left: auto;
     display: inline-flex;
     align-items: center;
-    padding: 3px 9px;
+    padding: 2px 8px;
     border-radius: 999px;
     font-family: 'JetBrains Mono', monospace;
     font-size: 11px;
@@ -141,8 +137,8 @@
 }
 
 .card-editor-pill.is-off {
-    background: var(--bg-surface);
-    box-shadow: var(--ceramic-inset);
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
     color: var(--text-muted);
 }
 
@@ -205,8 +201,8 @@
     display: inline-flex;
     align-items: center;
     padding: 4px 11px;
-    background: var(--bg-surface);
-    box-shadow: var(--ceramic-inset);
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
     border-radius: 999px;
 }
 
@@ -225,8 +221,7 @@
     align-items: flex-start;
     padding: 12px;
     gap: 10px;
-    background: var(--bg-surface);
-    box-shadow: var(--ceramic-inset);
+    background: var(--bg-primary);
     border: 1px solid var(--border-color);
     border-radius: var(--radius);
     width: 100%;
@@ -244,7 +239,7 @@
     align-items: center;
     padding: 5px 11px;
     background: var(--bg-surface);
-    box-shadow: var(--ceramic-shadow-sm);
+    border: 1px solid var(--border-color);
     border-radius: 999px;
     font-weight: 600;
     font-size: 12px;
@@ -278,7 +273,7 @@
     padding: 9px 12px;
     border: 1px solid var(--border-color);
     border-radius: var(--radius-sm);
-    background: var(--bg-primary);
+    background: var(--bg-surface);
     font-size: 14px;
     color: var(--text-primary);
     outline: none;
@@ -296,7 +291,6 @@
 .tag-input-wrapper button {
     background: var(--bg-surface);
     border: 1px solid var(--border-color);
-    box-shadow: var(--ceramic-shadow-sm);
     color: var(--text-secondary);
     cursor: pointer;
     font-size: 20px;
@@ -305,12 +299,13 @@
     justify-content: center;
     width: 36px;
     height: 36px;
-    border-radius: 12px;
-    transition: color var(--transition), background-color var(--transition);
+    border-radius: 10px;
+    transition: color var(--transition), background-color var(--transition), border-color var(--transition);
 }
 
 .tag-input-wrapper button:hover {
     background: var(--accent-color);
+    border-color: transparent;
     color: var(--text-third);
 }
 

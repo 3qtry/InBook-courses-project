@@ -1,105 +1,82 @@
 /* ============================================================
-   InBook — Дизайн-система «Матовая керамика» (WCAG AA/AAA)
-   Без рифлёного стекла, без глитча, ровная модульная сетка
+   InBook — Дизайн-система «Чистая матовая керамика» (WCAG AA/AAA)
+   Без теней (плоская слоистая иерархия + тонкие границы)
    ============================================================ */
 
 :root {
-    /* Приглушённая светлая тема: матовый дымчатый камень */
-    --bg-primary: #C8C7CE;
-    --bg-surface: #D3D2D9;
-    --bg-secondary: #BEBDC6;
-    --bg-elevated: #DAD9E0;
+    /* Светлая приглушённая тема: светлый матовый камень (без бликов чистого белого) */
+    --bg-primary: #E4E4EA;
+    --bg-surface: #F2F2F6;
+    --bg-secondary: #DADAE2;
+    --bg-elevated: #F8F8FB;
 
     /* Контрастный текст (WCAG AAA / AA+) */
     --text-primary: #181822;
-    --text-secondary: #3B3C4B;
-    --text-muted: #4C4D5E;
-    --text-third: #F3F4F9;
+    --text-secondary: #434456;
+    --text-muted: #595A70;
+    --text-third: #F5F6FA;
 
     /* Границы и акценты */
-    --border-color: rgba(24, 24, 34, 0.12);
+    --border-color: rgba(24, 24, 34, 0.10);
     --border-strong: rgba(24, 24, 34, 0.22);
     --accent-color: #3C4B8C;
-    --accent-hover: #303E78;
-    --accent-soft: rgba(60, 75, 140, 0.14);
+    --accent-hover: #2F3D78;
+    --accent-soft: rgba(60, 75, 140, 0.12);
     --accent-secondary: #6F496B;
 
     /* Статусы (приглушённые, WCAG AA+) */
-    --status-success: #2C6453;
-    --status-success-bg: rgba(44, 100, 83, 0.14);
+    --status-success: #296250;
+    --status-success-bg: rgba(41, 98, 80, 0.12);
     --status-warning: #7D5224;
-    --status-warning-bg: rgba(125, 82, 36, 0.14);
-    --status-danger: #963B3B;
-    --status-danger-hover: #7D2E2E;
-    --status-danger-bg: rgba(150, 59, 59, 0.14);
-
-    /* Керамический объём и рельеф */
-    --ceramic-shadow-sm:
-        5px 6px 14px rgba(122, 121, 136, 0.46),
-        -4px -4px 12px rgba(238, 237, 244, 0.72),
-        inset 1.5px 1.5px 4px rgba(255, 255, 255, 0.44),
-        inset -2px -2px 5px rgba(130, 129, 146, 0.22);
-    --ceramic-shadow:
-        10px 12px 24px rgba(120, 119, 134, 0.48),
-        -6px -6px 18px rgba(240, 239, 246, 0.76),
-        inset 2px 2px 6px rgba(255, 255, 255, 0.50),
-        inset -3px -4px 8px rgba(130, 129, 146, 0.24);
-    --ceramic-shadow-hover:
-        14px 16px 28px rgba(116, 115, 132, 0.54),
-        -8px -8px 20px rgba(244, 243, 250, 0.82),
-        inset 2px 2px 6px rgba(255, 255, 255, 0.56),
-        inset -3px -4px 8px rgba(130, 129, 146, 0.26);
-    --ceramic-inset:
-        inset 4px 5px 10px rgba(132, 131, 148, 0.46),
-        inset -4px -4px 10px rgba(240, 239, 246, 0.78);
-    --accent-shadow:
-        6px 8px 16px rgba(60, 75, 140, 0.34),
-        inset 1px 1px 3px rgba(255, 255, 255, 0.28);
+    --status-warning-bg: rgba(125, 82, 36, 0.13);
+    --status-danger: #983A3A;
+    --status-danger-hover: #7E2D2D;
+    --status-danger-bg: rgba(152, 58, 58, 0.12);
 
     /* Радиусы и размеры */
-    --radius-sm: 12px;
-    --radius: 16px;
-    --radius-lg: 24px;
-    --radius-xl: 28px;
-    --header-height: 70px;
-    --sidebar-width: 268px;
-    --transition: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    --radius-sm: 10px;
+    --radius: 14px;
+    --radius-lg: 20px;
+    --radius-xl: 24px;
+    --header-height: 68px;
+    --sidebar-width: 264px;
+    --transition: 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 
     /* Токены совместимости */
     --tag-color: #2E3B75;
-    --placeholder-color: #57586A;
-    --menu-hover-color: rgba(60, 75, 140, 0.11);
+    --placeholder-color: #67687C;
+    --menu-hover-color: rgba(60, 75, 140, 0.10);
     --btn-editor-code: #2B2D3A;
 
-    /* Блок кода (всегда спокойный тёмный для комфортного чтения кода) */
+    /* Блок кода (спокойный тёмный для комфортного чтения кода) */
     --code-surface: #1A1C26;
     --code-surface-alt: #232634;
     --code-border: rgba(236, 237, 244, 0.12);
     --code-text: #EAEBF2;
     --code-muted: #9EA3B8;
 
-    /* Фон-атмосфера */
+    /* Лёгкий фон-атмосфера */
     --bg-ambient:
-        radial-gradient(circle at 82% 16%, rgba(60, 75, 140, 0.11), transparent 44%),
-        radial-gradient(circle at 12% 84%, rgba(111, 73, 107, 0.09), transparent 42%);
+        radial-gradient(circle at 84% 14%, rgba(60, 75, 140, 0.07), transparent 42%),
+        radial-gradient(circle at 12% 86%, rgba(111, 73, 107, 0.06), transparent 40%);
 }
 
 [data-theme="dark"] {
-    /* Парная тёмная тема: графитовая матовая керамика */
-    --bg-primary: #1A1B23;
-    --bg-surface: #22242F;
-    --bg-secondary: #15161D;
-    --bg-elevated: #282B38;
+    /* Парная тёмная тема: плоский графит с чётким разделением слоёв */
+    --bg-primary: #16171E;
+    --bg-surface: #1F212B;
+    --bg-secondary: #282B38;
+    --bg-elevated: #262936;
 
     /* Контрастный текст (WCAG AAA) */
     --text-primary: #ECEDF4;
-    --text-secondary: #B1B5C7;
-    --text-muted: #9398AE;
+    --text-secondary: #B2B6C8;
+    --text-muted: #9196AC;
     --text-third: #131520;
 
     /* Границы и акценты */
     --border-color: rgba(236, 237, 244, 0.10);
-    --border-strong: rgba(236, 237, 244, 0.18);
+    --border-strong: rgba(236, 237, 244, 0.22);
     --accent-color: #8B9BE3;
     --accent-hover: #9DACEC;
     --accent-soft: rgba(139, 155, 227, 0.16);
@@ -114,43 +91,20 @@
     --status-danger-hover: #E79A9A;
     --status-danger-bg: rgba(223, 134, 134, 0.15);
 
-    /* Керамический объём (тёмная глина) */
-    --ceramic-shadow-sm:
-        5px 6px 14px rgba(7, 8, 13, 0.56),
-        -3px -3px 10px rgba(52, 56, 74, 0.34),
-        inset 1px 1px 3px rgba(255, 255, 255, 0.06),
-        inset -2px -2px 5px rgba(7, 8, 13, 0.32);
-    --ceramic-shadow:
-        10px 12px 24px rgba(6, 7, 12, 0.64),
-        -5px -5px 16px rgba(52, 56, 74, 0.36),
-        inset 1.5px 1.5px 5px rgba(255, 255, 255, 0.07),
-        inset -3px -4px 8px rgba(6, 7, 12, 0.38);
-    --ceramic-shadow-hover:
-        14px 16px 30px rgba(5, 6, 10, 0.72),
-        -6px -6px 18px rgba(58, 63, 84, 0.42),
-        inset 1.5px 1.5px 5px rgba(255, 255, 255, 0.09),
-        inset -3px -4px 8px rgba(6, 7, 12, 0.42);
-    --ceramic-inset:
-        inset 5px 5px 12px rgba(7, 8, 13, 0.68),
-        inset -4px -4px 10px rgba(50, 54, 72, 0.32);
-    --accent-shadow:
-        6px 8px 18px rgba(10, 12, 24, 0.55),
-        inset 1px 1px 3px rgba(255, 255, 255, 0.32);
-
     --tag-color: #B4C0F2;
     --placeholder-color: #8E93A8;
     --menu-hover-color: rgba(139, 155, 227, 0.14);
     --btn-editor-code: #2F3344;
 
-    --code-surface: #13141C;
-    --code-surface-alt: #1C1E2A;
+    --code-surface: #12131B;
+    --code-surface-alt: #1B1D29;
     --code-border: rgba(236, 237, 244, 0.10);
     --code-text: #EAEBF2;
     --code-muted: #989DB3;
 
     --bg-ambient:
-        radial-gradient(circle at 82% 16%, rgba(139, 155, 227, 0.10), transparent 44%),
-        radial-gradient(circle at 12% 84%, rgba(193, 152, 190, 0.08), transparent 42%);
+        radial-gradient(circle at 84% 14%, rgba(139, 155, 227, 0.08), transparent 42%),
+        radial-gradient(circle at 12% 86%, rgba(193, 152, 190, 0.06), transparent 40%);
 }
 
 /* Общие сбросы */

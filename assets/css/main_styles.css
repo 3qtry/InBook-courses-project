@@ -1,17 +1,17 @@
 /* Импорты — переменные должны быть первыми */
-@import url('theme_color.css');
+@import url('theme_color.css?v=4');
 @import url('coolicons.css');
-@import url('mini-card/style_create_mc.css');
-@import url('mini-card/style_edit_mc.css');
-@import url('style_LK.css');
-@import url('mini-card/style_mini_card.css');
-@import url('style_modal_window.css');
-@import url('style_notifications.css');
-@import url('mini-card/code_editor.css');
-@import url('mini-card/content_mc.css');
+@import url('mini-card/style_create_mc.css?v=4');
+@import url('mini-card/style_edit_mc.css?v=4');
+@import url('style_LK.css?v=4');
+@import url('mini-card/style_mini_card.css?v=4');
+@import url('style_modal_window.css?v=4');
+@import url('style_notifications.css?v=4');
+@import url('mini-card/code_editor.css?v=4');
+@import url('mini-card/content_mc.css?v=4');
 
 /* ============================================================
-   Шапка (Header)
+   Шапка (Header) — без теней, чёткие слои
    ============================================================ */
 .header {
     display: flex;
@@ -19,7 +19,7 @@
     justify-content: space-between;
     height: var(--header-height);
     padding: 0 28px;
-    background-color: var(--bg-primary);
+    background-color: var(--bg-surface);
     border-bottom: 1px solid var(--border-color);
     position: sticky;
     top: 0;
@@ -31,7 +31,7 @@
 .header-right {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
 }
 
 .site-title {
@@ -52,10 +52,10 @@
     place-items: center;
     width: 34px;
     height: 34px;
-    border-radius: 12px;
-    background: var(--bg-surface);
-    box-shadow: var(--ceramic-shadow-sm);
-    transition: transform var(--transition), box-shadow var(--transition);
+    border-radius: 10px;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    transition: border-color var(--transition), background-color var(--transition);
 }
 
 .brand-dot {
@@ -63,11 +63,10 @@
     height: 11px;
     border-radius: 50%;
     background: var(--accent-color);
-    box-shadow: inset 1px 1px 2px rgba(255, 255, 255, 0.35);
 }
 
 .site-title:hover .brand-mark {
-    transform: translateY(-1px);
+    border-color: var(--accent-color);
 }
 
 .brand-tag {
@@ -76,8 +75,8 @@
     color: var(--text-secondary);
     padding: 3px 10px;
     border-radius: 999px;
-    background: var(--bg-surface);
-    box-shadow: var(--ceramic-inset);
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
     letter-spacing: 0.01em;
 }
 
@@ -87,26 +86,24 @@
     justify-content: center;
     width: 40px;
     height: 40px;
-    border-radius: 14px;
-    background: var(--bg-surface);
+    border-radius: 12px;
+    background: var(--bg-primary);
     border: 1px solid var(--border-color);
-    box-shadow: var(--ceramic-shadow-sm);
     color: var(--text-secondary);
     font-size: 19px;
     cursor: pointer;
     line-height: 1;
-    transition: color var(--transition), transform var(--transition), box-shadow var(--transition), background-color var(--transition);
+    transition: color var(--transition), border-color var(--transition), background-color var(--transition);
 }
 
 .btn-icon:hover {
     color: var(--accent-color);
-    transform: translateY(-1px);
-    box-shadow: var(--ceramic-shadow);
+    background: var(--bg-elevated);
+    border-color: var(--border-strong);
 }
 
 .btn-icon:active {
-    transform: translateY(0);
-    box-shadow: var(--ceramic-inset);
+    background: var(--bg-secondary);
 }
 
 .sidebar-toggle {
@@ -120,25 +117,23 @@
     gap: 8px;
     background-color: var(--accent-color);
     color: var(--text-third);
-    border: none;
+    border: 1px solid transparent;
     padding: 10px 20px;
     border-radius: var(--radius);
-    box-shadow: var(--accent-shadow);
     font-weight: 700;
     font-size: 14px;
     letter-spacing: -0.01em;
     cursor: pointer;
-    transition: background-color var(--transition), transform var(--transition), box-shadow var(--transition);
+    transition: background-color var(--transition), transform var(--transition);
     white-space: nowrap;
 }
 
 .btn-primary:hover {
     background-color: var(--accent-hover);
-    transform: translateY(-1px);
 }
 
 .btn-primary:active {
-    transform: translateY(0);
+    transform: translateY(1px);
 }
 
 .btn-ceramic {
@@ -146,28 +141,26 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    background: var(--bg-surface);
+    background: var(--bg-primary);
     color: var(--text-primary);
     border: 1px solid var(--border-color);
     padding: 10px 20px;
     border-radius: var(--radius);
-    box-shadow: var(--ceramic-shadow-sm);
     font-weight: 700;
     font-size: 14px;
     cursor: pointer;
-    transition: transform var(--transition), box-shadow var(--transition), color var(--transition), border-color var(--transition);
+    transition: background-color var(--transition), color var(--transition), border-color var(--transition);
     white-space: nowrap;
 }
 
 .btn-ceramic:hover {
     color: var(--accent-color);
-    transform: translateY(-1px);
-    box-shadow: var(--ceramic-shadow);
+    background: var(--bg-elevated);
+    border-color: var(--accent-color);
 }
 
 .btn-ceramic:active {
-    transform: translateY(0);
-    box-shadow: var(--ceramic-inset);
+    background: var(--bg-secondary);
 }
 
 /* ============================================================
@@ -193,7 +186,7 @@
 
 .sidebar {
     width: var(--sidebar-width);
-    padding: 24px 18px 22px;
+    padding: 24px 16px 20px;
     display: flex;
     flex-direction: column;
     flex-shrink: 0;
@@ -202,7 +195,7 @@
     top: var(--header-height);
     overflow-y: auto;
     border-right: 1px solid var(--border-color);
-    background: var(--bg-primary);
+    background: var(--bg-surface);
     transition: transform var(--transition), background-color var(--transition);
 }
 
@@ -219,21 +212,21 @@
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
 }
 
 .menu-item {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 12px 16px;
+    padding: 11px 14px;
     border-radius: var(--radius);
     font-size: 15px;
     font-weight: 600;
     color: var(--text-secondary);
     cursor: pointer;
     border: 1px solid transparent;
-    transition: background-color var(--transition), color var(--transition), box-shadow var(--transition), transform var(--transition);
+    transition: background-color var(--transition), color var(--transition), border-color var(--transition);
     user-select: none;
 }
 
@@ -243,15 +236,15 @@
 }
 
 .menu-item:hover {
-    background-color: var(--bg-surface);
+    background-color: var(--bg-primary);
     color: var(--text-primary);
-    box-shadow: var(--ceramic-shadow-sm);
+    border-color: var(--border-color);
 }
 
 .menu-item.active {
     background-color: var(--accent-color);
     color: var(--text-third);
-    box-shadow: var(--accent-shadow);
+    border-color: transparent;
 }
 
 .menu-item.active:hover {
@@ -266,9 +259,9 @@
 
 .sidebar-note {
     padding: 16px;
-    border-radius: var(--radius-lg);
-    background: var(--bg-surface);
-    box-shadow: var(--ceramic-inset);
+    border-radius: var(--radius);
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
 }
 
 .sidebar-note-title {
@@ -374,7 +367,7 @@
     padding: 14px 20px;
     border-radius: var(--radius-lg);
     background: var(--bg-surface);
-    box-shadow: var(--ceramic-inset);
+    border: 1px solid var(--border-color);
     font-size: 13px;
     color: var(--text-secondary);
 }
@@ -390,7 +383,7 @@
 }
 
 /* ============================================================
-   Главный экран (Home Dashboard — Матовая керамика)
+   Главный экран (Home Dashboard — Чистая плоская керамика)
    ============================================================ */
 .home-dashboard {
     width: 100%;
@@ -398,7 +391,7 @@
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 40px;
+    gap: 36px;
     padding-bottom: 24px;
 }
 
@@ -411,7 +404,6 @@
     padding: 40px 44px;
     border-radius: var(--radius-xl);
     background: var(--bg-surface);
-    box-shadow: var(--ceramic-shadow);
     border: 1px solid var(--border-color);
     overflow: hidden;
 }
@@ -431,8 +423,8 @@
     gap: 8px;
     padding: 6px 14px;
     border-radius: 999px;
-    background: var(--bg-surface);
-    box-shadow: var(--ceramic-inset);
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
     color: var(--text-secondary);
     font-size: 12px;
     font-weight: 700;
@@ -488,8 +480,8 @@
 .home-stat {
     padding: 12px 14px;
     border-radius: var(--radius);
-    background: var(--bg-surface);
-    box-shadow: var(--ceramic-inset);
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
     display: flex;
     flex-direction: column;
     gap: 2px;
@@ -507,7 +499,7 @@
     color: var(--text-secondary);
 }
 
-/* Открытая 3D-сцена без рамки (готова под Blender .glb) */
+/* Открытая 3D-сцена без рамки */
 .home-hero-stage {
     position: relative;
     min-height: 300px;
@@ -590,47 +582,45 @@
 .home-routes {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
+    gap: 16px;
 }
 
 .home-route {
     display: flex;
     align-items: center;
     gap: 16px;
-    min-height: 98px;
-    padding: 20px;
+    min-height: 94px;
+    padding: 18px 20px;
     border: 1px solid var(--border-color);
     border-radius: var(--radius-lg);
     background: var(--bg-surface);
-    box-shadow: var(--ceramic-shadow-sm);
     color: var(--text-primary);
     text-align: left;
     cursor: pointer;
-    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    transition: background-color var(--transition), border-color var(--transition), transform var(--transition);
 }
 
 .home-route:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--ceramic-shadow-hover);
-    border-color: var(--border-strong);
+    background: var(--bg-elevated);
+    border-color: var(--accent-color);
+    transform: translateY(-2px);
 }
 
 .home-route:active {
     transform: translateY(0);
-    box-shadow: var(--ceramic-inset);
 }
 
 .home-route-icon {
     display: grid;
     place-items: center;
-    width: 46px;
-    height: 46px;
-    flex: 0 0 46px;
-    border-radius: 15px;
-    background: var(--bg-surface);
-    box-shadow: var(--ceramic-inset);
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    border-radius: 12px;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
     color: var(--accent-color);
-    font-size: 21px;
+    font-size: 20px;
 }
 
 .home-route-copy {
@@ -664,11 +654,11 @@
     transform: translateX(3px);
 }
 
-/* Стартовые карточки (в духе структурированного учебника) */
+/* Стартовые карточки */
 .home-sample-cards {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
+    gap: 16px;
 }
 
 .home-sample-card {
@@ -683,17 +673,16 @@
     border: 1px solid var(--border-color);
     border-radius: var(--radius-lg);
     background: var(--bg-surface);
-    box-shadow: var(--ceramic-shadow-sm);
     color: var(--text-primary);
     text-align: left;
     cursor: pointer;
-    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    transition: background-color var(--transition), border-color var(--transition), transform var(--transition);
 }
 
 .home-sample-card:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--ceramic-shadow-hover);
-    border-color: var(--border-strong);
+    background: var(--bg-elevated);
+    border-color: var(--accent-color);
+    transform: translateY(-2px);
 }
 
 .sample-card-top {
@@ -767,13 +756,13 @@
 .ceramic-grid-2 {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
+    gap: 18px;
 }
 
 .ceramic-grid-3 {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
+    gap: 18px;
 }
 
 .ceramic-panel {
@@ -784,8 +773,7 @@
     border-radius: var(--radius-lg);
     background: var(--bg-surface);
     border: 1px solid var(--border-color);
-    box-shadow: var(--ceramic-shadow-sm);
-    transition: transform var(--transition), box-shadow var(--transition);
+    transition: background-color var(--transition), border-color var(--transition), transform var(--transition);
 }
 
 .ceramic-panel-interactive {
@@ -793,8 +781,9 @@
 }
 
 .ceramic-panel-interactive:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--ceramic-shadow-hover);
+    background: var(--bg-elevated);
+    border-color: var(--accent-color);
+    transform: translateY(-2px);
 }
 
 .ceramic-panel h3 {
@@ -825,10 +814,9 @@
 
 .progress-track {
     width: 100%;
-    height: 10px;
+    height: 8px;
     border-radius: 999px;
-    background: var(--bg-surface);
-    box-shadow: var(--ceramic-inset);
+    background: var(--bg-secondary);
     overflow: hidden;
 }
 
@@ -883,7 +871,7 @@
         height: calc(100vh - var(--header-height));
         z-index: 50;
         transform: translateX(-105%);
-        box-shadow: var(--ceramic-shadow);
+        border-right: 1px solid var(--border-strong);
     }
 
     .sidebar.open {

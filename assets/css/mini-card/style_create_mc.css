@@ -1,5 +1,5 @@
 /* ============================================================
-   Форма создания карточки и ровная сетка карточек
+   Форма создания карточки и ровная сетка карточек (без теней)
    ============================================================ */
 .create-card-form {
     display: flex;
@@ -25,15 +25,14 @@
 
 .create-card-form input[type="text"] {
     padding: 12px 14px;
-    background: var(--bg-surface);
-    box-shadow: var(--ceramic-inset);
+    background: var(--bg-primary);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-sm);
     font-size: 14px;
     color: var(--text-primary);
     width: 100%;
     outline: none;
-    transition: border-color var(--transition);
+    transition: border-color var(--transition), background-color var(--transition);
 }
 
 .create-card-form input::placeholder {
@@ -42,6 +41,7 @@
 
 .create-card-form input:focus {
     border-color: var(--accent-color);
+    background: var(--bg-elevated);
 }
 
 .submit-button {
@@ -52,8 +52,7 @@
     gap: 8px;
     background: var(--accent-color);
     border-radius: var(--radius);
-    box-shadow: var(--accent-shadow);
-    border: none;
+    border: 1px solid transparent;
     font-weight: 700;
     font-size: 14px;
     color: var(--text-third);
@@ -68,7 +67,10 @@
 
 .submit-button:hover {
     background: var(--accent-hover);
-    transform: translateY(-1px);
+}
+
+.submit-button:active {
+    transform: translateY(1px);
 }
 
 /* Кнопка-карточка добавления (равна по сетке с .card) */
@@ -82,19 +84,17 @@
     width: 100%;
     min-height: 206px;
     background: var(--bg-surface);
-    box-shadow: var(--ceramic-inset);
-    border: 2px dashed var(--border-strong);
+    border: 1.5px dashed var(--border-strong);
     border-radius: var(--radius-lg);
     cursor: pointer;
     color: var(--text-secondary);
-    transition: border-color var(--transition), color var(--transition), transform var(--transition), box-shadow var(--transition);
+    transition: border-color var(--transition), color var(--transition), background-color var(--transition);
 }
 
 .add-card-button:hover {
     border-color: var(--accent-color);
+    background: var(--bg-elevated);
     color: var(--accent-color);
-    transform: translateY(-2px);
-    box-shadow: var(--ceramic-shadow-sm);
 }
 
 .add-card-button i {
@@ -119,6 +119,6 @@
 .cards-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
-    gap: 20px;
+    gap: 18px;
     width: 100%;
 }
